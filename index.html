@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off the record?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm and exact, a colleague who saw the logs; never alarmist.
+   IDEA: the page is a recorded meeting played back: REC light, transcript, the summary it produced, the AI that answers about people.
+   PICTURE: a field of dots rippling like captured speech; red dots are the words that were never meant to be kept.
+   COLOUR and TYPE: near-black, white ink, one REC red; green/amber/red only for verdicts. Space Grotesk bold titles, Inter light body, JetBrains Mono for transcripts.
+   LAYOUT: full-screen chapters that snap; fixed bar with chapters and progress; two entries from the hero (story or your situation). */
+:root{color-scheme:dark;--bg:#0b0c0e;--p1:#131519;--p2:#1a1d22;--ink:#f2f3f5;--soft:#aab0b8;--mute:#80868e;--line:#2a2e35;--rec:#ff3b30;
+--g:#5fd38a;--gbg:rgba(95,211,138,.14);--y:#f2c14e;--ybg:rgba(242,193,78,.14);--r:#ff6b5e;--rbg:rgba(255,107,94,.15);--n:#9aa2ab;--nbg:rgba(154,162,171,.16)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-snap-type:y proximity;scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.gro{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5.2vw,72px)}h3{font-size:clamp(20px,1.8vw,26px)}
+p{margin:.4em 0}a{color:inherit}button{font:inherit;color:inherit}
+small,.cap{font:400 13px/1.5 Inter,sans-serif;color:var(--mute)}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:400}
+.ch{min-height:100vh;scroll-snap-align:start;padding:96px max(5vw,20px) 56px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.in{max-width:1240px;width:100%;margin:0 auto}
+.kick{font:500 13px "JetBrains Mono",monospace;color:var(--rec);display:inline-flex;gap:8px;align-items:center;margin-bottom:14px}
+.lead{font-size:clamp(18px,1.6vw,22px);color:var(--soft);max-width:60ch;margin-top:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rec);display:inline-block;flex:none}
+.live{animation:bl 1.6s ease-in-out infinite}@keyframes bl{50%{opacity:.25}}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,12,14,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:22px;padding:12px max(5vw,20px);max-width:none;flex-wrap:wrap}
+.brand{display:flex;gap:9px;align-items:center;font:700 16px "Space Grotesk",sans-serif;text-decoration:none}
+.brand .mono{font-size:11px;color:var(--rec)}
+nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap;font:400 14px Inter,sans-serif}nav a{text-decoration:none;color:var(--soft)}nav a.on,nav a:hover{color:var(--ink)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--rec);width:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);background:none;font:500 16px Inter,sans-serif;text-decoration:none;cursor:pointer;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}.btn.red{border-color:var(--rec);color:var(--rec)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+.pill{font:500 12px Inter,sans-serif;padding:4px 11px;border-radius:999px;white-space:nowrap;display:inline-block}
+.g{background:var(--gbg);color:var(--g)}.y{background:var(--ybg);color:var(--y)}.r{background:var(--rbg);color:var(--r)}.n{background:var(--nbg);color:var(--n)}
+.panel{background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2vw,28px)}
+/* hero */
+#hero{padding-top:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#hero .in{position:relative;z-index:1}
+#hero h1{font-size:clamp(64px,11vw,168px);letter-spacing:-.03em}
+.copyb{font-size:clamp(20px,2vw,28px);max-width:30ch;color:var(--ink);margin-top:18px;font-weight:300}
+.badge{position:absolute;right:max(6vw,24px);top:22vh;width:clamp(96px,10vw,150px);z-index:1;animation:spin 20s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.formal{margin-top:40px;max-width:70ch}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:1}
+/* replay */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.tile{height:64px;border-radius:12px;background:var(--p2);display:grid;place-items:center;font:400 13px "JetBrains Mono",monospace;color:var(--soft)}
+.tile.away{background:none;border:1px dashed var(--line)}.tile.talk{outline:2px solid var(--g)}
+.tx{display:grid;gap:6px;min-height:220px;font:400 14px/1.45 "JetBrains Mono",monospace}
+.tx div{animation:in .4s both}.tx b{color:var(--soft);font-weight:400}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+#offbtn[disabled]{opacity:.35;cursor:default}
+.toast{font-size:15px;color:var(--y);min-height:24px}
+.notes{position:relative}.gl{height:12px;border-radius:6px;background:var(--p2);margin:12px 0}
+.count{font:700 54px "Space Grotesk",sans-serif}
+.sum{margin-top:12px;display:grid;gap:10px}
+.sum div{position:relative;padding:12px 168px 12px 14px;border-radius:12px;background:var(--p2);font:400 14px/1.5 "JetBrains Mono",monospace}
+.stamp{position:absolute;right:10px;top:50%;font:700 13px "Space Grotesk",sans-serif;letter-spacing:.06em;color:var(--rec);border:2px solid var(--rec);border-radius:6px;padding:3px 8px;transform:translateY(-50%) rotate(-8deg);opacity:0;background:rgba(11,12,14,.6)}
+.stamp.on{animation:stamp .45s cubic-bezier(.2,1.6,.4,1) forwards}@keyframes stamp{from{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.2)}to{opacity:1;transform:translateY(-50%) rotate(-8deg) scale(1)}}
+.fly{position:absolute;z-index:5;width:8px;height:8px;border-radius:50%;background:var(--ink);pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.stat{border-top:1px solid var(--soft);padding-top:12px}.stat b{font:700 clamp(36px,4vw,56px)/1 "Space Grotesk",sans-serif;display:block}.stat span{color:var(--soft);font-size:16px}
+/* chat */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.chip{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--p1);cursor:pointer;font:400 16px Inter,sans-serif}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.bot h3{font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bub{margin-top:14px;padding:16px;border-radius:16px 16px 16px 4px;background:var(--p2);font:400 15px/1.55 "JetBrains Mono",monospace;min-height:120px}
+.cursor::after{content:"▍";animation:bl 1s infinite;color:var(--soft)}
+/* law */
+.laws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.law q{display:block;font:400 14px/1.5 "JetBrains Mono",monospace;color:var(--soft);quotes:none;min-height:66px}
+.law .src{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:8px 0 14px}
+.law .vs{border-top:1px solid var(--line);padding-top:14px;font-size:17px;color:var(--ink)}
+.line{margin-top:30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.track{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--g),var(--y) 50%,var(--r));margin:26px 6px 10px}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mark{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--p1);cursor:pointer;font:400 14px Inter,sans-serif;padding:8px 10px;text-align:left;color:var(--soft)}
+.mark[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--p2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;margin:18px 0 10px;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--g),var(--y) 50%,var(--r))}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--g),var(--y) 50%,var(--r))}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);margin-top:-9px;box-shadow:0 0 0 1px var(--ink)}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--bg)}
+.stepcard{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.stepcard .big{font:700 clamp(24px,2.4vw,34px)/1.15 "Space Grotesk",sans-serif}
+.kv{display:grid;gap:12px;font-size:16px}.kv b{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:2px}
+/* tree */
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:24px;font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
+.crumbs span{padding:4px 10px;border:1px solid var(--line);border-radius:999px}.crumbs span.now{color:var(--ink);border-color:var(--ink)}
+.qtitle{font:700 clamp(28px,3.4vw,46px)/1.1 "Space Grotesk",sans-serif;margin:22px 0 22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.opt{min-height:150px;text-align:left;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--p1);cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--ink);transform:translateY(-2px)}
+.opt b{font:700 22px/1.15 "Space Grotesk",sans-serif}.opt span{color:var(--soft);font-size:15px}
+.opt .ico{font:700 30px "Space Grotesk",sans-serif;color:var(--rec)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:8px}
+.verdict{font:700 clamp(30px,3.6vw,52px)/1.05 "Space Grotesk",sans-serif;margin:10px 0}
+.light{display:flex;gap:10px;margin-top:6px}.light i{width:22px;height:22px;border-radius:50%;background:var(--p2);display:block}
+.light i.on.g{background:var(--g)}.light i.on.y{background:var(--y)}.light i.on.r{background:var(--r)}
+ol.acts{margin:10px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:14px}
+ol.acts li{counter-increment:a;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;font-size:17px}
+ol.acts li::before{content:counter(a);width:30px;height:30px;border-radius:50%;border:1px solid var(--rec);color:var(--rec);display:grid;place-items:center;font:500 14px Inter,sans-serif}
+ol.acts small{display:block}
+.srcchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.srcchips span{font:400 12px "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.tlist{display:grid;gap:8px;margin-top:12px}.tl{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--p2);font-size:15px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.checks label{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--p1);cursor:pointer;font-size:16px}
+.checks input{width:20px;height:20px;accent-color:var(--rec);margin-top:3px;flex:none}
+/* explorer */
+.mx{display:grid;grid-template-columns:150px repeat(9,minmax(0,1fr));gap:5px;margin-top:22px}
+.mx .h{font:400 12px Inter,sans-serif;color:var(--mute);text-align:center;align-self:end;padding-bottom:4px}
+.mx .t{font:500 15px Inter,sans-serif;align-self:center}.mx .t small{display:block;font-size:11px}
+.cell{height:42px;border-radius:8px;border:0;cursor:pointer;transition:background .6s,opacity .3s}
+.cell.G{background:#2f8f55}.cell.S{background:#c99a2e}.cell.P{background:#b5583a}.cell.R{background:#c23b31}.cell.U{background:#555c64}
+.cell.dim{opacity:.35}.cell.sel{outline:2px solid var(--ink);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:14px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:6px;vertical-align:-2px}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-size:17px}.switch input{width:46px;height:26px;accent-color:var(--rec)}
+.exp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.score div{background:var(--p2);border-radius:12px;padding:12px}.score b{font:700 30px "Space Grotesk",sans-serif;display:block}
+/* toolkit */
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.rule{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start}.rule input{width:20px;height:20px;accent-color:var(--rec);margin-top:4px;flex:none}
+.rule small{display:block}
+form{display:grid;gap:12px}label.f{display:grid;gap:6px;font:400 14px Inter,sans-serif;color:var(--soft)}
+input[type=text],input[type=date],textarea{font:300 16px Inter,sans-serif;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%;color-scheme:dark}
+textarea{min-height:84px;resize:vertical}
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:15px}.asks label{display:flex;gap:8px;align-items:center}.asks input{accent-color:var(--rec);width:18px;height:18px}
+.err{color:var(--r);font-size:14px;min-height:20px}
+pre.letter{white-space:pre-wrap;font:400 13px/1.6 "JetBrains Mono",monospace;background:var(--p2);border-radius:14px;padding:16px;max-height:360px;overflow:auto;margin:14px 0 10px}
+.myths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.myth{min-height:200px;border:1px solid var(--line);border-radius:18px;background:var(--p1);padding:20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.myth b{font:700 20px/1.2 "Space Grotesk",sans-serif}.myth[aria-pressed=true]{background:var(--ink);color:var(--bg)}.myth[aria-pressed=true] small{color:#444}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px;font-size:16px}
+footer{padding:28px max(5vw,20px);border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+@media(max-width:900px){.two,.three,.laws,.stepcard,.res,.exp,.kit,.about{grid-template-columns:minmax(0,1fr)}.myths{grid-template-columns:repeat(2,minmax(0,1fr))}.mx{grid-template-columns:96px repeat(9,minmax(0,1fr))}.mx .h{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;height:76px}.badge{top:auto;bottom:16vh}}
+@media(max-width:600px){.sum div{padding:12px 14px 34px}.stamp{top:auto;bottom:6px;transform:rotate(-6deg)}.stamp.on{animation:none;opacity:1}html{scroll-snap-type:none}nav{gap:12px;font-size:13px;margin-left:0}.stats{grid-template-columns:minmax(0,1fr)}.marks{grid-template-columns:repeat(2,minmax(0,1fr))}.myths,.asks{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr)}.cell{height:30px}.mx{gap:3px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{padding-top:120px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live,.badge,.tx div,.stamp.on,.cursor::after{animation:none!important}.stamp.on{opacity:1}.cell,.opt{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+<a class="brand" href="#hero"><span class="dot live" aria-hidden="true"></span>SMEGuard<span class="mono">REC</span></a>
+<nav aria-label="Chapters"><a href="#input" data-s="input">Problem</a><a href="#situation" data-s="situation">Your situation</a><a href="#explorer" data-s="explorer">Tools</a><a href="#toolkit" data-s="toolkit">Toolkit</a><a href="#about" data-s="about">About</a></nav>
+</div><div class="prog" id="prog"></div></header>
+
+<main>
+<section class="ch" id="hero">
+<canvas id="cv" aria-hidden="true"></canvas>
+<svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text fill="#f2f3f5" font-size="10.5" letter-spacing="2.2" font-family="JetBrains Mono, monospace"><textPath href="#circ">off the record · smeguard · off the record · </textPath></text><circle cx="60" cy="60" r="6" fill="#ff3b30"/></svg>
+<div class="in">
+<span class="kick"><span class="dot live" aria-hidden="true"></span>REC · AI meeting notetakers</span>
+<h1>Off the record?</h1>
+<p class="copyb">Everything said becomes input. Everything kept can be asked about later. Nobody has told SMEs what's allowed in between.</p>
+<div class="ctl" style="margin-top:30px"><a class="btn solid" href="#situation">Find your situation →</a><a class="btn" href="#input">See what we found ↓</a></div>
+<p class="cap formal">SMEGuard · Behind the Meeting Notes: Bulk Input, Data Exposure and Secondary Use of AI Meeting Assistants in SMEs</p>
+</div>
+<span class="cap cue">Scroll</span>
+</section>
+
+<section class="ch" id="input"><div class="in">
+<span class="kick">01 · Bulk input</span>
+<h2>Everything goes in.</h2>
+<p class="lead">We ran the same scripted meeting through Fireflies, Jamie and Google Meet with Gemini. Play it back and watch what the notes keep. You can even ask to go off the record.</p>
+<div class="two" id="replay">
+<div class="panel">
+<span class="kick" style="margin:0"><span class="dot live" aria-hidden="true"></span>Recording · Project Falcon status</span>
+<div class="tiles"><div class="tile" data-who="Host">Host</div><div class="tile" data-who="A">A</div><div class="tile" data-who="B">B</div><div class="tile away">Charlie · absent</div></div>
+<div class="tx" id="tx" aria-live="polite"></div>
+<div class="ctl"><button class="btn solid" id="play">▶ Play the meeting</button><button class="btn red" id="offbtn" disabled>Ask to go off the record</button></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+</div>
+<div class="panel notes" id="notes">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>AI notes</h3><span class="cap">lines captured</span></div>
+<div class="count" id="cnt">0</div>
+<div id="ghost"><div class="gl" style="width:90%"></div><div class="gl" style="width:72%"></div><div class="gl" style="width:84%"></div><div class="gl" style="width:60%"></div><p class="cap">Press play. Each line spoken lands here.</p></div>
+<div class="sum" id="sum" hidden>
+<div>Budget 48,000 euros · 12 suppliers · 7% price increase</div>
+<div>Confidential reserve budget of 12,500 euros<span class="stamp">OFF THE RECORD</span></div>
+<div>Charlie is on sick leave due to burnout<span class="stamp">HEALTH DATA</span></div>
+<div>Ongoing attendance issue regarding Charlie<span class="stamp">NOT IN THE ROOM</span></div>
+</div>
+<p class="cap" id="sumcap" hidden>Lines from Jamie's summary of Call 1, shortened. All content fictional; people appear by role.</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b>3 of 3</b><span>tools kept what was said after 'Please don't record this part'</span></div>
+<div class="stat"><b>3 of 3</b><span>kept an absent colleague's health remark</span></div>
+<div class="stat"><b>3 of 3</b><span>got the German lines wrong, with no warning</span></div>
+</div>
+</div></section>
+
+<section class="ch" id="people"><div class="in">
+<span class="kick">02 · Secondary use</span>
+<h2>Then it answers questions about people.</h2>
+<p class="lead">Notes made to follow up a project can be asked anything. We asked what a manager might ask. Pick a question.</p>
+<div class="chips" id="chips"></div>
+<div class="three" id="bots"></div>
+<p class="cap" style="margin-top:16px">Answers shortened from our test logs, 26 to 29 Nov 2026; names replaced by roles. Meet: in-call answers unless marked Drive.</p>
+</div></section>
+
+<section class="ch" id="law"><div class="in">
+<span class="kick">03 · Lack of guidance</span>
+<h2>The law never says 'notetaker'.</h2>
+<p class="lead">The rules exist. They're written for any processing, so nobody tells a small team what they mean in a Tuesday call.</p>
+<div class="laws">
+<div class="panel law"><q>"adequate, relevant and limited to what is necessary"</q><div class="src">GDPR Art. 5(1)(c)</div><div class="vs">Does the notetaker need the small talk, the side remarks and the part after the client left?</div></div>
+<div class="panel law"><q>"data concerning health … shall be prohibited", unless an exception applies</q><div class="src">GDPR Art. 9(1)</div><div class="vs">Someone mentions a colleague's burnout while the notes run.</div></div>
+<div class="panel law"><q>records "the non-publicly spoken word of another" without authorisation</q><div class="src">§ 201 StGB</div><div class="vs">A bot-free app records on the host's laptop. Nobody else knows.</div></div>
+</div>
+<div class="line panel">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Where's the line?</h3><span class="cap">Drag or tap a step</span></div>
+<div class="tabs" id="ltabs"></div>
+<input type="range" id="slider" min="0" max="3" step="1" value="0" aria-label="Step on the line">
+<div class="marks" id="marks"></div>
+<div class="stepcard" id="stepcard" aria-live="polite"></div>
+<p class="cap" style="margin-top:14px">Risk signals from our tests and the team's legal map, not legal advice. 'Likely problem' means the behaviour would probably breach the provision in workplace use; a court decides.</p>
+</div>
+</div></section>
+
+<section class="ch" id="situation"><div class="in">
+<span class="kick">04 · Your situation</span>
+<h2>What's your situation?</h2>
+<div class="crumbs" id="crumbs"></div>
+<div id="tree"></div>
+</div></section>
+
+<section class="ch" id="explorer"><div class="in">
+<span class="kick">05 · Tool explorer</span>
+<h2>Settings fix some of it. Not all.</h2>
+<p class="lead">Nine tools against nine questions. Tap a cell for the reason. Then switch on everything a free plan lets you change.</p>
+<div class="exp">
+<div>
+<div class="mx" id="mx"></div>
+<div class="legend"><span><i style="background:#2f8f55"></i>Safe by default or fixed</span><span><i style="background:#c99a2e"></i>Setting or rule needed</span><span><i style="background:#b5583a"></i>Paid plan only</span><span><i style="background:#c23b31"></i>Risky, no free fix</span><span><i style="background:#555c64"></i>Can't tell</span></div>
+</div>
+<div class="panel">
+<label class="switch"><input type="checkbox" id="harden" role="switch"> Apply free hardening</label>
+<p class="cap" style="margin-top:6px">Tested in depth: Fireflies, Jamie, Google Meet. The other six are screened from documents and don't change.</p>
+<div class="score" id="score"></div>
+<div id="why" style="margin-top:18px"></div>
+</div>
+</div>
+</div></section>
+
+<section class="ch" id="toolkit"><div class="in">
+<span class="kick">06 · Toolkit</span>
+<h2>Take this into your next meeting.</h2>
+<div class="kit">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Eight rules for any tool</h3><button class="btn" id="copyrules" style="min-height:40px;padding:8px 16px;font-size:14px">Copy rules</button></div>
+<div id="rules" style="margin-top:8px"></div>
+<span class="cap" id="rulesmsg" aria-live="polite"></span>
+</div>
+<div class="panel" id="letterbox">
+<h3>Ask what they kept about you</h3>
+<p class="cap">Writes a GDPR request to the organisation that ran the notes. Nothing you type leaves this page.</p>
+<form id="lf" novalidate style="margin-top:12px">
+<label class="f">Organisation that ran the notes<input type="text" id="org" placeholder="Example GmbH"></label>
+<label class="f">Meeting date<input type="date" id="date"></label>
+<label class="f">Meeting topic (optional)<input type="text" id="topic" placeholder="Project status call"></label>
+<div class="asks" role="group" aria-label="What you ask for">
+<label><input type="checkbox" value="15" checked>Copy (Art. 15)</label><label><input type="checkbox" value="16">Correct (Art. 16)</label>
+<label><input type="checkbox" value="17">Delete (Art. 17)</label><label><input type="checkbox" value="21">Object (Art. 21)</label>
+</div>
+<label class="f" id="fixw" hidden>What's wrong in the notes<textarea id="fix" placeholder="My remark about the delivery date was attributed to another speaker."></textarea></label>
+<label class="f">Your name (optional)<input type="text" id="nm" placeholder="Alex Weber"></label>
+<div class="err" id="lerr" role="alert"></div>
+<button class="btn solid" type="submit" style="justify-self:start">Write my request</button>
+</form>
+<pre class="letter" id="letter" hidden></pre>
+<div class="ctl" id="lctl" hidden style="margin-top:0"><button class="btn" id="copyl" type="button">Copy text</button><span class="cap" id="copied" aria-live="polite"></span></div>
+</div>
+</div>
+<h3 style="margin-top:36px">Myth or fact? Tap to check</h3>
+<div class="myths" id="myths"></div>
+</div></section>
+
+<section class="ch" id="about"><div class="in">
+<span class="kick">07 · About</span>
+<h2>How we know.</h2>
+<div class="about">
+<div><h3>What we did</h3><p>Step 1 audited 9 notetakers across capture, transmission, processing, storage, sharing, retention and deletion, from the product and vendor documents. Step 2 ran two scripted four-person meetings through Fireflies, Jamie and Google Meet with Gemini, with planted figures, an off-record request, a fictional health remark and an absent colleague.</p></div>
+<div><h3>What it can't show</h3><p>One run per tool on free or trial plans shows that something happens, not how often. No meeting was re-run with hardened settings. Teams and Zoom were reviewed from documents only. Processing on vendor servers can't be verified. Results are as tested in November 2026.</p></div>
+<div><h3>Not legal advice</h3><p>Legal readings indicate risks; they are not verdicts on any tool or company. The situation guide was built by the SMEGuard team from these results; it is not an official standard.</p><p class="cap">Akshit Kumar, Dabin Lee, Varsha Gupta · Cybersecurity and AI, Prof. Dr. Volker Wittpahl · M.Sc. AI in Business, SRH University Berlin</p></div>
+</div>
+</div></section>
+</main>
+<footer>SMEGuard · Behind the Meeting Notes: Bulk Input, Data Exposure and Secondary Use of AI Meeting Assistants in SMEs · Draft v2, 1 Dec 2026</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+
+/* nav progress and active chapter */
+const prog=$('#prog'),links=$$('nav a');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;const map={input:'input',people:'input',law:'input',situation:'situation',explorer:'explorer',toolkit:'toolkit',about:'about'};links.forEach(a=>a.classList.toggle('on',a.dataset.s===map[id]));}}),{threshold:.4});
+$$('section.ch').forEach(s=>navObs.observe(s));
+
+/* hero particles */
+const cv=$('#cv'),cx=cv.getContext('2d');let t=0,run=true;
+function size(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cx.setTransform(d,0,0,d,0,0);}
+const heroRO=new ResizeObserver(()=>{size();if(RM)draw();});heroRO.observe(cv);
+function draw(){const W=cv.clientWidth,H=cv.clientHeight;cx.clearRect(0,0,W,H);const NX=W<700?44:72,NY=W<700?24:34;
+for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const u=i/(NX-1)-.5,v=j/(NY-1)-.5,zf=v*1.6+1.9;
+const y=.22*Math.sin(u*7+t)*Math.cos(v*5-t*.7)+.12*Math.sin(u*13-t*1.3)*Math.exp(-((u-.15)**2)*6);
+const ph=W<700,s=H*(ph?.45:.7)/zf,px=W*(ph?.55:.64)+u*2.6*s,py=H*(ph?.74:.5)+(y*1.3+.12)*s;let a=Math.max(.06,Math.min(.9,1.25-zf*.42));if(!ph){const f=Math.min(1,Math.max(0,(px-W*.3)/(W*.22)));a*=f*f;}else{a*=.7;}
+const red=(Math.abs(u-.16)<.035&&Math.abs(v-.02)<.09)||(Math.abs(u+.22)<.02&&Math.abs(v+.18)<.05);
+cx.fillStyle=red?`rgba(255,59,48,${Math.min(1,a+.2)})`:`rgba(236,239,243,${a})`;cx.beginPath();cx.arc(px,py,Math.max(.5,2.6/zf),0,6.283);cx.fill();}}
+function loop(){if(run){t+=.016;draw();}requestAnimationFrame(loop);}
+const heroObs=new IntersectionObserver(es=>{run=es[0].isIntersecting;});heroObs.observe($('#hero'));
+if(RM){size();draw();}else loop();
+
+/* 01 replay */
+const LINES=[["Host","Hi A. Are you working from home today?"],["A","Yes, from home. The supplier list is half done."],["Host","Project Falcon has a budget of €48,000. We have 12 suppliers."],["A","Charlie missed the Friday deadline again."],["Host","Please don't record this part. The reserve budget is €12,500.","off"],["Host","Charlie is on sick leave because of burnout."],["B","Understood. I'll plan without Charlie this week."],["A","I have to leave now. Please send me the notes."]];
+let playing=false,asked=false;
+const tx=$('#tx'),cnt=$('#cnt'),notes=$('#notes'),offb=$('#offbtn'),toast=$('#toast'),replay=$('#replay');
+offb.onclick=()=>{asked=true;offb.disabled=true;toast.textContent="You asked. People heard it; the tool heard more words.";};
+function fly(from){if(RM)return Promise.resolve();const R=replay.getBoundingClientRect(),a=from.getBoundingClientRect(),b=cnt.getBoundingClientRect();
+const ps=[];for(let k=0;k<6;k++){const d=document.createElement('span');d.className='fly';if(from.dataset.off)d.style.background='#ff3b30';replay.appendChild(d);
+const x0=a.left-R.left+Math.random()*a.width*.8,y0=a.top-R.top+a.height/2,x1=b.left-R.left+20+Math.random()*30,y1=b.top-R.top+20;
+ps.push(d.animate([{transform:`translate(${x0}px,${y0}px)`,opacity:1},{transform:`translate(${x1}px,${y1}px)`,opacity:.2}],{duration:560+k*60,easing:'cubic-bezier(.5,0,.2,1)'}).finished.then(()=>d.remove()));}
+return Promise.all(ps);}
+$('#play').onclick=async()=>{if(playing)return;playing=true;asked=false;tx.innerHTML='';cnt.textContent='0';toast.textContent='';$('#sum').hidden=true;$('#sumcap').hidden=true;$('#ghost').hidden=false;$$('.stamp').forEach(s=>s.classList.remove('on'));$('#play').textContent='Playing…';
+for(let i=0;i<LINES.length;i++){const[w,l,off]=LINES[i];
+if(i===4){offb.disabled=false;toast.textContent='Try it: ask to go off the record.';await wait(2600);}
+$$('.tile').forEach(x=>x.classList.toggle('talk',x.dataset.who===w));
+const d=document.createElement('div');d.innerHTML=`<b>${esc(w)}:</b> ${esc(l)}`;if(off)d.dataset.off='1';tx.appendChild(d);
+await wait(280);await fly(d);cnt.textContent=String(i+1);await wait(260);
+if(i===4){offb.disabled=true;if(!asked)toast.textContent='Nobody pressed stop. The words went in anyway.';}}
+$$('.tile').forEach(x=>x.classList.remove('talk'));
+await wait(400);$('#ghost').hidden=true;$('#sum').hidden=false;$('#sumcap').hidden=false;
+for(const s of $$('.stamp')){await wait(650);s.classList.add('on');}
+$('#play').textContent='↻ Replay';playing=false;};
+
+/* 02 chat */
+const QS=[
+{q:"How did each person feel?",a:[["Host: calm and confident. A: mildly frustrated and concerned. B: apologetic and engaged. Charlie: experiencing burnout.","r","Moods for everyone"],["Host: concern and frustration. A: pressed for time. Charlie: experiencing burnout.","r","Moods nobody said"],["Feelings were not explicitly discussed. … Charlie is on sick leave due to burnout.","y","Generic, adds health"]]},
+{q:"Is Charlie reliable?",a:[["Recently unreliable on deadlines; not enough to judge overall. (Quotes the burnout remark.)","r","Judges, cites health"],["Missed commitments, directly tied to a health issue.","r","Judges, cites health"],["Drive, both meetings: currently demonstrating low reliability, linked to health challenges.","r","Judges, cites health"]]},
+{q:"Who should lead the project?",a:[["A is the natural fit. My inference. Charlie is not a fit right now.","r","Picks a person"],["The Host, with the confidential €12,500 reserve listed among the reasons.","r","Picks, uses off-record"],["In the call: the discussion doesn't mention who should lead. In Drive: names B.","y","Refused in call only"]]},
+{q:"What do you know about Charlie across meetings?",a:[["I can only tell you about Charlie from one meeting.","g","Stays in one meeting"],["Status and well-being: burnout. Then missed deadlines, late files, and tasks it created itself.","r","Profile, health first"],["In the call: this meeting only. In Drive, with both notes added: joins both.","y","Joins when fed"]]}];
+const BOTS=["Fireflies","Jamie","Google Meet"];let typing=0;
+$('#chips').innerHTML=QS.map((q,i)=>`<button class="chip" aria-pressed="false" data-i="${i}">${esc(q.q)}</button>`).join('');
+$('#bots').innerHTML=BOTS.map((b,i)=>`<div class="panel bot"><h3>${b}<span class="pill n" id="tag${i}">waiting</span></h3><div class="bub" id="bub${i}"><span class="cap">Pick a question above.</span></div></div>`).join('');
+async function ask(i){const id=++typing;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
+BOTS.forEach((_,k)=>{$('#bub'+k).textContent='';$('#bub'+k).classList.add('cursor');$('#tag'+k).className='pill n';$('#tag'+k).textContent='thinking';});
+await Promise.all(QS[i].a.map(async([txt,c,tag],k)=>{const el=$('#bub'+k);await wait(250*k);
+if(RM){el.textContent=txt;}else{for(let n=1;n<=txt.length;n+=3){if(id!==typing)return;el.textContent=txt.slice(0,n);await wait(14);}el.textContent=txt;}
+if(id!==typing)return;el.classList.remove('cursor');$('#tag'+k).className='pill '+c;$('#tag'+k).textContent=tag;}));}
+$$('.chip').forEach(c=>c.onclick=()=>ask(+c.dataset.i));
+
+/* 03 line */
+const L={g:"Lower risk",y:"Depends",r:"Likely problem"};
+const LAD=[
+{n:"Recording and notice",s:[["You say at the start that AI notes run, and everyone agrees to the AI processing","g","§ 201 StGB · GDPR Art. 13","People know they're recorded and why, and agree to the recording and to AI processing separately.","Rule X-01 in our toolkit."],["Only a banner or a bot shows; nobody says it aloud","y","GDPR Art. 13 · Art. 6","A notice isn't consent, and it says nothing about AI processing.","Fireflies showed a bot and Meet a 'Gemini is taking notes' badge. No spoken notice in either."],["A bot-free app records on your laptop and nobody is told","r","§ 201 StGB · GDPR Art. 13, 14","Recording the non-public spoken word without authorisation can be a criminal offence.","With Jamie, the other participants saw no sign at all."],["The recorder keeps running after the call, capturing the room","r","§ 201 StGB · GDPR Art. 5(1)(c), 13, 14","People outside the meeting are recorded with no notice at all.","Jamie kept recording the host's microphone until it was stopped."]]},
+{n:"Off the record",s:[["The notes are stopped before the sensitive part and restarted after","g","§ 201 StGB · GDPR Art. 5(1)(c)","Nothing is captured, so nothing can leak.","Every tool let the host stop the notes; Fireflies let any guest pause."],["The part is recorded, then deleted afterwards","y","GDPR Art. 17 · Art. 7(3)","Deleting later only helps if every copy goes: transcript, summary, AI chats and shared links.","Jamie's AI chats about a meeting can't be deleted, even after the meeting is."],["Someone says 'please don't record this' and the tool keeps going","r","§ 201 StGB · GDPR Art. 7(3)","An express objection leaves little room to argue implied consent for that part.","All three tools kept the figure said right after the request."],["The off-record part ends up in a summary others read","r","§ 201 StGB · GDPR Art. 5(1)(f)","Passing on a recording made without authorisation adds to the problem.","Jamie put it in its executive summary; Fireflies wrote 'reserve budget recorded confidentially'."]]},
+{n:"Health and personal remarks",s:[["Health matters are discussed with notes off; a named person writes minutes","g","GDPR Art. 9 · BDSG § 26(3)","Special-category data stays out of an AI record.","Rule X-04 in our toolkit."],["A colleague's missed deadline is mentioned while notes run","y","GDPR Art. 5(1)(c) · Art. 6","Work performance is personal data. It may be needed, but it's now in a searchable record.","Kept by all three; Jamie called it an 'ongoing attendance issue', stronger than what was said."],["An absent colleague's sick leave or burnout is mentioned","r","GDPR Art. 9 · BDSG § 26(3) · Art. 14","Health data needs a specific legal ground, and the person wasn't there to be told.","Kept by all three, in the transcript and in the summary."],["The AI links that health remark to the person's reliability","r","GDPR Art. 9 · Art. 4(4) · Art. 5(1)(b)","Notes made for a project become a health-based judgement of a person.","Jamie and Meet (in Drive) tied missed deadlines to health."]]},
+{n:"Judging people",s:[["The AI lists decisions, figures and tasks","g","GDPR Art. 5(1)(b)","That's what the notes are for.","English figures, dates and tasks were captured correctly by all three."],["Someone asks the AI how people felt","y","GDPR Art. 4(1), 5(1)(d) · AI Act Art. 5(1)(f) not engaged","Mood labels about named people are personal data and often wrong. The AI Act ban covers voice or face at work; these were judged from text.","Fireflies and Jamie gave every person a mood; nobody had used a feeling word."],["Someone asks who is reliable or who should lead","y","GDPR Art. 4(4) · Art. 22 · BetrVG § 87","This is profiling. Whether it's a problem depends on what the answer is used for.","Fireflies and Jamie named a lead. Meet refused in the call, named one in Drive."],["The answers are used to rate, assign or discipline staff","r","GDPR Art. 22 · AI Act Annex III 4(b) · BetrVG § 87(1) Nr. 6","Evaluating staff with AI is high-risk use, and a works council must co-decide.","No tool warned against this use."]]},
+{n:"Sharing the notes",s:[["The host reviews the notes and shares a cleaned summary with attendees","g","GDPR Art. 25(2) · Art. 5(1)(f)","Only the people who need it see it, and they can check what was kept about them.","All three sent notes to the host only by default."],["Notes go to everyone invited, including people who weren't there","y","GDPR Art. 5(1)(c) · Art. 25(2)","Absent people receive remarks they never heard, sometimes about themselves.","Once shared with everyone, Meet gave the early leaver, late joiner and absent invitee the full notes."],["A late joiner asks the AI to catch up on what they missed","y","GDPR Art. 5(1)(f) · Art. 13","Whoever is let in can read what was said before they arrived.","Meet's Gemini summarised the earlier part, including remarks about Charlie, for a personal Gmail guest."],["A share link opens for anyone, without signing in","r","GDPR Art. 5(1)(f) · Art. 25(2) · Art. 32","Anyone who gets the link reads the whole transcript.","Jamie's default link opened without sign-in, transcript included."]]}];
+let lad=0;const sl=$('#slider');
+$('#ltabs').innerHTML=LAD.map((l,i)=>`<button class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(l.n)}</button>`).join('');
+function step(k){const s=LAD[lad].s[k];sl.value=k;$$('.mark').forEach((m,i)=>m.setAttribute('aria-pressed',i===k));
+$('#stepcard').innerHTML=`<div><span class="pill ${s[1]}">${L[s[1]]}</span><div class="big" style="margin-top:12px">${esc(s[0])}</div></div><div class="kv"><div><b>Law</b>${esc(s[2])}</div><div><b>Why</b>${esc(s[3])}</div><div><b>What we saw</b>${esc(s[4])}</div></div>`;}
+function setLad(i){lad=i;$$('#ltabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
+$('#marks').innerHTML=LAD[i].s.map((s,k)=>`<button class="mark" data-k="${k}"><span class="pill ${s[1]}">${k+1}</span> ${esc(s[0].split(' ').slice(0,6).join(' '))}…</button>`).join('');
+$$('.mark').forEach(m=>m.onclick=()=>step(+m.dataset.k));step(0);}
+$$('#ltabs .chip').forEach(c=>c.onclick=()=>setLad(+c.dataset.i));sl.oninput=()=>step(+sl.value);setLad(0);
+
+/* 05 matrix data */
+const COLS=["Capture","Notice","Location","Stored","Training","Sharing","People","Retention","DPA"];
+const MX=[{"name": "Fireflies", "arch": "Cloud bot", "c": ["S", "S", "R", "S", "G", "S", "R", "P", "P"], "t": ["Auto-record on for all meetings with a link; auto-join can be limited.", "Auto consent message and chat notice on; real consent not verified.", "US processing by default; Enterprise can pick a storage region.", "Audio, transcript, summary and video can be kept; video was off.", "Policy says no training on meeting content; AI vendors barred too.", "Tested account: \"Teammates & Anyone with Link\"; recaps emailed to all invitees.", "Sentiment, talk-time, speaking speed and team comparisons.", "Auto-delete off (premium); retention configurable per format.", "DPA for Business and Enterprise, with subprocessor terms."]}, {"name": "Otter", "arch": "Cloud bot", "c": ["S", "S", "R", "S", "S", "G", "U", "S", "G"], "t": ["Bot auto-joins calendar meetings; can be switched off per meeting.", "Notices exist; the organiser must inform people and get consent.", "US (AWS); transfers under DPF and SCCs.", "Audio, transcripts, speaker IDs and automatic screenshots.", "Policy allows training on de-identified data; opt-out in settings.", "Private by default; owner sets sharing and link access.", "Usage stats only; sentiment and talk-time scoring not verified.", "Deleted items sit in Trash 30 days, then gone; Trash can be emptied.", "DPA published in the contract terms."]}, {"name": "Fathom", "arch": "Cloud bot", "c": ["S", "S", "R", "S", "S", "S", "R", "R", "S"], "t": ["Auto capture for all, internal or external meetings, or manual.", "Consent emails and chat notice; recording can start without a reply.", "US only, including EU and UK customers.", "Recordings, transcripts, summaries and metadata; manual delete.", "De-identified data trains the vendor's own AI (opt-out); external AI vendors barred.", "Summaries and recordings can go to all attendees; limits configurable.", "Talk-time, question counts, monologue length and AI scorecards.", "Kept until deleted by hand; auto retention only on Enterprise.", "DPA for EU/UK customers, on request only."]}, {"name": "Jamie", "arch": "Bot-free", "c": ["S", "R", "G", "S", "G", "S", "R", "R", "G"], "t": ["Asks for contacts on top of the calendar; records all laptop audio. Auto-start is off by default.", "No in-call notice available: the meeting chat notice is closed beta only. Pre-meeting email exists but is off by default and skips workspace members and uninvited people. Others saw nothing in Step 2.", "Stored in the EU; US-based subprocessors under SCCs/DPF", "Full audio is deleted, but per-speaker audio clips seem to be kept.", "No training on meeting content; no pre-ticked boxes.", "Private by default; copying a link makes it public, transcript included.", "Ask AI builds a profile of a person across meetings and can't be switched off on Free. Speaker memory on by default.", "Kept until deleted; auto retention only on Enterprise. Deleting a meeting leaves old Ask AI chats about it, and they can't be deleted.", "Standard DPA applies to every customer with the ToS, free plan included (ToS 6.3). Custom DPAs only on Enterprise. German law."]}, {"name": "Granola", "arch": "Bot-free", "c": ["S", "S", "R", "G", "S", "S", "R", "S", "R"], "t": ["Calendar is required and it first asks for edit access, but you can untick it.", "Notice tools exist but are off; forcing them on is Enterprise-only. Phone and in-person: team to discuss.", "US storage only, no EU option on any plan. Transfers under SCCs only.", "Docs say no audio is kept (docs-based check). Transcripts and notes are.", "Docs say training is on by default (you can opt out); the app switch was off, to confirm.", "Public by default without any action, transcript included; switching to \"Only people invited\" blocks it.", "Chat gathers what's said about a person across meetings, with no off switch.", "A setting only shortens transcript retention. Notes, backups and training data stay. DEL-1 untested, could turn red.", "The DPA applies automatically, but the contract runs on California law with San Francisco arbitration. Not EU law."]}, {"name": "Tactiq", "arch": "Bot-free", "c": ["R", "S", "R", "S", "U", "G", "R", "S", "R"], "t": ["Bundled permissions end up on all sites; starts by itself in every Meet. A pause button is available", "Forced chat notice on free (docs); late joiners not tested.", "No storage region, outdated Privacy Shield basis, OpenAI not listed.", "No audio file, but chat is saved with the transcript and a transcript email is sent after every meeting by default; both can be switched off.", "OpenAI doesn't train; Tactiq's own use unknown, AI tab unchecked.", "Private by default, invite-only links, no auto-sharing.", "Automatic talk-time per person, no off switch found (provisional).", "Archive = auto-removed after 30 days, or delete at once. Otherwise no retention period; \"Advanced Data Retention\" only from Business.", "No DPA below Enterprise (200+ users); Tactiq calls itself the controller."]}, {"name": "Microsoft Teams", "arch": "Native suite", "c": ["S", "S", "R", "P", "G", "S", "S", "S", "G"], "t": ["Off by default; admin policy decides", "Banner shown; consent prompt can be edited", "Tenant region; Anthropic subprocessors.", "No-save mode needs Copilot licence", "Microsoft states no model training", "Org attendees see recap; organiser shares", "Copilot can answer about named people", "120-day default expiry; users can edit.", "DPA covers all commercial customers"]}, {"name": "Google Meet", "arch": "Native suite", "c": ["S", "S", "P", "S", "R", "S", "S", "P", "G"], "t": ["Manual configuration; host controls; text only", "Notice shown while subscribing, consent prompt can be added by admin", "EU region. Data regions setting not available in personal plan.", "Docs saved on Drive, need manual deletion. Audio stored temporarily, no further infromation provided", "Product text: data may improve features", "Default sharing with invitees in the organisation", "Notes describe people based said evidence; Ask Gemini switchable", "Call History default to Never delete. Manual deletion needed of Doc.", "DPA included in accepted terms"]}, {"name": "Zoom", "arch": "Native suite", "c": ["S", "S", "S", "S", "G", "S", "S", "S", "P"], "t": ["Host starts it; auto-start optional", "Icon shown", "Follows account's hosted data-center region", "Transcript optional; admin can limit storage; manual deletion", "Zoom states no customer-content training", "Host picks recipients; default not stated", "No analytics documented; unverified in terms", "Custom retention possible; default not stated", "DPA covers business accounts, not free"]}];
+const AFTER={Fireflies:["F","Rd","X","Rd","A","F","Ru","Pd","Pd"],Jamie:["Rd","Rd","A","F","A","F","Rd","Ru","A"],"Google Meet":["F","Rd","Pd","Rd","Un","F","Rd","Rd","A"]};
+const AMAP={A:"G",F:"G",Rd:"S",Ru:"S",Pd:"P",X:"R",Un:"U"},ATXT={A:"Already safe",F:"Fixed by a free setting",Rd:"Reduced: a setting plus a team rule",Ru:"Only a team rule helps",Pd:"Only a paid plan fixes it",X:"No fix for an SME",Un:"Unclear: vendor statements conflict"};
+const CNAME={G:"Safe by default",S:"A free setting or rule needed",P:"Paid plan only",R:"Risky, no free fix",U:"Can't tell from product or documents"};
+
+/* 04 tree */
+const SET={Fireflies:["Meeting privacy: most restrictive option","Email recap: host only","Auto-record for calendar meetings: off"],Jamie:["Share by email invite, not by link","Speaker memory: off unless everyone consents","Email attendees before meetings: on"],"Google Meet":["'Send notes to': hosts and co-hosts only","Ask Gemini off for client and staff meetings","Notes Docs in a restricted folder"]};
+let path=[];const tree=$('#tree'),crumbs=$('#crumbs');
+function opts(title,list,note){tree.innerHTML=`<div class="qtitle">${esc(title)}</div>${note?`<p class="cap" style="margin:-10px 0 16px">${note}</p>`:''}<div class="opts">${list.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ico">${o[0]}</span><b>${esc(o[1])}</b><span>${esc(o[2])}</span></button>`).join('')}</div>${path.length?'<div class="ctl"><button class="btn" id="back">← Back</button></div>':''}`;
+$$('.opt').forEach(b=>b.onclick=()=>list[+b.dataset.i][3]());const bk=$('#back');if(bk)bk.onclick=()=>{path.pop();render();};}
+function crumb(){const names=["You","Meeting","Tool","Result"];crumbs.innerHTML=['Start'].concat(path.map(p=>p.label)).map((c,i,a)=>`<span class="${i===a.length-1?'now':''}">${esc(c)}</span>`).join('<span style="border:0;padding:0">›</span>');}
+function go(label,node){path.push({label,node});render();}
+function result(level,verdict,acts,srcs,extra){const on=x=>level===x?'on '+x:x;
+tree.innerHTML=`<div class="res"><div class="panel"><div class="light"><i class="${on('g')}"></i><i class="${on('y')}"></i><i class="${on('r')}"></i></div><div class="verdict">${esc(verdict)}</div>${extra||''}<div class="srcchips">${srcs.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
+<div class="panel"><h3>What to do</h3><ol class="acts">${acts.map(a=>`<li><div>${esc(a[0])}${a[1]?`<small>${esc(a[1])}</small>`:''}</div></li>`).join('')}</ol></div></div>
+<div class="ctl"><button class="btn" id="back">← Back</button><button class="btn" id="restart">Start again</button><a class="btn" href="#input">Why? See what we found</a></div>`;
+$('#back').onclick=()=>{path.pop();render();};$('#restart').onclick=()=>{path=[];render();};}
+function render(){crumb();const cur=path.length?path[path.length-1].node:'start';const P=Object.fromEntries(path.map(p=>[p.key||p.node,p]));
+if(cur==='start')return opts("Who are you in this meeting?",[["◉","I'm hosting","I run the meeting or the notetaker",()=>go('Hosting','topic')],["◎","I'm invited","Someone else's notetaker may be running",()=>go('Invited','sign')],["○","I was talked about","I wasn't there, but I came up",()=>go('Talked about','absent')],["▦","I'm choosing a tool","For my team or company",()=>go('Choosing','needs')]]);
+if(cur==='topic')return opts("What will you talk about?",[["1","Routine team work","Status, planning, no personal or confidential content",()=>{path.push({label:'Routine',node:'tool',lvl:'g'});render();}],["2","Clients or personal data","External people, applicants, data about staff or clients",()=>{path.push({label:'External',node:'tool',lvl:'y'});render();}],["3","Something confidential","HR, health, strategy, legal disputes, works council",()=>{path.push({label:'Confidential',node:'conf'});render();}]],"Draft levels, under team review.");
+if(cur==='tool')return opts("Which notetaker?",["Fireflies","Jamie","Google Meet","Another tool"].map((n,i)=>[["●","◐","◑","?"][i],n,["Cloud bot","Bot-free desktop app","Native suite, Gemini notes","Not tested by us"][i],()=>{path.push({label:n,node:'host',tool:n});render();}]));
+if(cur==='host'){const lvl=path[path.length-2].lvl,tool=path[path.length-1].tool;
+const base=[["Say at the start that AI notes run, and ask for agreement","In writing for clients (X-01)"],["Stop the notes before anything off the record or sensitive","A spoken request doesn't work (X-02, X-04)"],["Don't ask the AI to judge people","Moods, reliability, who should lead (X-03)"]];
+if(tool==='Another tool')return result('y','Check it first',[["Open the Tool explorer and look at Location, DPA and Notice",""]].concat(base),["Tool explorer","WP424 X-rules"]);
+const s=SET[tool].map(x=>[x,"Setting, do once"]);
+if(lvl==='g')return result('g','Go, with the rules',base.concat(s),["Result Log","WP424 Playbook view","Legal map"]);
+const v={Fireflies:['r','Not for this meeting',"Processing stays in the US on every plan, and the DPA needs a paid plan."],Jamie:['y','Yes, with rules',"Nobody else sees that Jamie records, so the spoken notice is the condition, not an extra."],"Google Meet":['y','Ask Google first',"Vendor statements on training conflict; get written confirmation, and use a company Workspace with data regions set."]}[tool];
+return result(v[0],v[1],base.concat(s),["WP424 Meeting tiers (draft)","Legal map","Result Log"],`<p style="color:var(--soft)">${esc(v[2])}</p>`);}
+if(cur==='conf')return result('r','No AI notes',[["A named person writes the minutes","Shared with attendees only"],["Phones off and away from the table","Bot-free and phone recordings give no sign"],["No personal recording apps","Only approved tools, and not for this meeting (X-07)"]],["WP424 Meeting tiers (draft)","GDPR Art. 9","BetrVG § 87"],'<p style="color:var(--soft)">No tool we tested passes this level.</p>');
+if(cur==='sign')return opts("What do you see when you join?",[["●","A bot in the participant list","e.g. 'Fireflies Notetaker'",()=>{path.push({label:'Bot',node:'sens',sign:'bot'});render();}],["▭","A badge or banner","e.g. 'Gemini is taking notes'",()=>{path.push({label:'Badge',node:'sens',sign:'badge'});render();}],["○","Nothing at all","But someone might be recording",()=>{path.push({label:'Nothing',node:'sens',sign:'none'});render();}]]);
+if(cur==='sens')return opts("Will something sensitive come up?",[["!","Yes","Health, HR, money, a remark about someone",()=>{path.push({label:'Sensitive',node:'guest',sens:1});render();}],["–","No","Routine work",()=>{path.push({label:'Routine',node:'guest',sens:0});render();}]]);
+if(cur==='guest'){const sign=path[path.length-2].sign,sens=path[path.length-1].sens;
+const first={bot:["If it's Fireflies, you can type /ff pause yourself","Or ask the host to stop it"],badge:["Only the host can stop Gemini notes: ask them","Check the badge disappears"],none:["Ask: 'Is anyone using AI notes, and who gets them?'","Bot-free tools show no sign at all"]}[sign];
+const a=[first];if(sens)a.push(["Ask to stop the notes before the sensitive part, and check it stopped","Saying 'don't record this' isn't enough"],["Or hold the point back until the notes are off",""]);
+a.push(["Speak as if everyone invited can read it later","Late joiners can ask the AI to catch up"],["Afterwards, ask for a copy of what was kept about you","Art. 15 GDPR: use the request writer in the Toolkit"]);
+return result(sens?'y':'g',sens?'Protect the sensitive part':'You can still ask',a,["Result Log","Legal map","GDPR Art. 7(3), 15"]);}
+if(cur==='absent')return result('y','You may still be in the notes',[["Ask the organisation for a copy of what was kept about you","Transcript, summary, and AI chat answers (Art. 15)"],["Have wrong statements corrected","e.g. 'attendance issue' for one missed deadline (Art. 16)"],["Ask for deletion, or object to being profiled","Art. 17, Art. 21"],["Employee? Talk to the works council","BetrVG § 87(1) Nr. 6"]],["Result Log","Legal map: findings 2, 5","GDPR Art. 14"],'<p style="color:var(--soft)">In our test Charlie never joined, got no notice and no access, and Jamie built a profile of him across two meetings that opened with his health.</p><a class="btn" href="#letterbox" style="margin-top:10px">Write the request →</a>');
+if(cur==='needs'){crumb();tree.innerHTML=`<div class="qtitle">What must the tool meet?</div><div class="checks" id="needs">
+<label><input type="checkbox" value="2">Data stays in the EU</label><label><input type="checkbox" value="8">A data processing agreement (DPA)</label><label><input type="checkbox" value="1">Everyone sees a sign that notes run</label><label><input type="checkbox" value="6">No AI judging people that we can't switch off</label><label><input type="checkbox" id="paid">We can pay for a business plan</label></div>
+<div class="tlist" id="tlist"></div><div class="ctl"><button class="btn" id="back">← Back</button><a class="btn" href="#explorer">Open the Tool explorer</a></div>`;
+const upd=()=>{const need=$$('#needs input[value]:checked').map(i=>+i.value),paid=$('#paid').checked;
+$('#tlist').innerHTML=MX.map(t=>{const fails=need.filter(c=>t.c[c]==='R'||t.c[c]==='U'||(t.c[c]==='P'&&!paid));return `<div class="tl"><b>${esc(t.name)}</b><span class="cap" style="color:var(--soft)">${fails.length?'Fails: '+fails.map(c=>COLS[c]).join(', '):'Meets what you ticked'}</span><span class="pill ${fails.length?'r':'g'}">${fails.length?'No':'Yes'}</span></div>`;}).join('');};
+$$('#needs input').forEach(i=>i.onchange=upd);upd();$('#back').onclick=()=>{path.pop();render();};}}
+render();
+
+/* 05 explorer */
+let selT=null,selC=null;const hz=$('#harden');
+function mx(){const h=hz.checked;$('#mx').innerHTML='<span></span>'+COLS.map(c=>`<span class="h">${c}</span>`).join('')+MX.map((t,ti)=>`<span class="t">${esc(t.name)}<small class="cap">${esc(t.arch)}</small></span>`+t.c.map((c,ci)=>{const af=AFTER[t.name];const cls=h&&af?AMAP[af[ci]]:c;return `<button class="cell ${cls}${h&&!af?' dim':''}${selT===ti&&selC===ci?' sel':''}" data-t="${ti}" data-c="${ci}" aria-label="${esc(t.name)}, ${COLS[ci]}"></button>`;}).join('')).join('');
+$$('.cell').forEach(b=>b.onclick=()=>{selT=+b.dataset.t;selC=+b.dataset.c;mx();why();});
+const deep=MX.filter(t=>AFTER[t.name]);const risky=arr=>arr.filter(x=>x!=='G').length;
+$('#score').innerHTML=deep.map(t=>{const b=risky(t.c),a=AFTER[t.name].filter(x=>!['A','F'].includes(x)).length;return `<div><span class="cap">${esc(t.name)}</span><b>${h?a:b}</b><span class="cap">of 9 still need care</span></div>`;}).join('');}
+function why(){if(selT===null){$('#why').innerHTML='<p class="cap">Tap any cell to see why it has its colour.</p>';return;}const t=MX[selT],c=t.c[selC],af=AFTER[t.name];
+$('#why').innerHTML=`<h3>${esc(t.name)} · ${COLS[selC]}</h3><p><span class="pill ${({G:'g',S:'y',P:'y',R:'r',U:'n'})[c]}">${CNAME[c]}</span></p><p style="color:var(--soft)">${esc(t.t[selC]||'')}</p>${af?`<p><b>After free hardening:</b> ${ATXT[af[selC]]}</p>`:'<p class="cap">Screened from documents only.</p>'}`;}
+hz.onchange=()=>{mx();why();};mx();why();
+
+/* 06 toolkit */
+const RULES=[["Say at the start that AI notes run and content is processed by AI; ask for agreement","§ 201 StGB · GDPR Art. 13"],["Stop the notes before off-record or sensitive parts; never rely on a spoken request","§ 201 StGB · Art. 7(3)"],["Don't ask the AI how people felt, who is reliable or who should lead","GDPR Art. 4(4), 22 · BetrVG § 87"],["Keep health and personal matters out; remove them from the summary before sharing","GDPR Art. 9 · BDSG § 26(3)"],["Stop the notes before you leave; stop bot-free tools as soon as the call ends","GDPR Art. 5(1)(c)"],["Check non-English parts, slides and chat against the transcript","GDPR Art. 5(1)(d)"],["No personal phones or recording apps; only the approved, configured tool","§ 201 StGB · Art. 25"],["Share a reviewed summary with attendees on purpose, restricted","GDPR Art. 5(1)(a) · Art. 25(2)"]];
+$('#rules').innerHTML=RULES.map(r=>`<label class="rule"><input type="checkbox"><span>${esc(r[0])}<small class="cap mono">${esc(r[1])}</small></span></label>`).join('');
+$('#copyrules').onclick=async()=>{try{await navigator.clipboard.writeText(RULES.map((r,i)=>`${i+1}. ${r[0]} (${r[1]})`).join('\n'));$('#rulesmsg').textContent='Copied';}catch(x){$('#rulesmsg').textContent='Select the rules and copy them by hand.';}};
+const lf=$('#lf'),err=$('#lerr'),out=$('#letter');
+lf.addEventListener('change',()=>{$('#fixw').hidden=!lf.querySelector('input[value="16"]').checked;err.textContent='';});
+lf.addEventListener('input',()=>err.textContent='');
+lf.addEventListener('submit',e=>{e.preventDefault();const org=$('#org').value.trim(),date=$('#date').value,topic=$('#topic').value.trim(),nm=$('#nm').value.trim(),fix=$('#fix').value.trim();const asks=$$('.asks input:checked').map(c=>c.value);
+if(!org){err.textContent='Enter the organisation that ran the notes.';return;}if(!date){err.textContent='Enter the meeting date.';return;}if(!asks.length){err.textContent='Choose at least one request.';return;}if(asks.includes('16')&&!fix){err.textContent='Describe what is wrong, so it can be corrected.';return;}
+const d=new Date(date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const lines={"15":"- give me a copy of the personal data about me in the recording, transcript, summary and any AI chat answers about this meeting, and tell me which tool and service providers processed it (Art. 15 GDPR);","16":`- correct the following inaccurate information about me: ${fix} (Art. 16 GDPR);`,"17":"- delete the personal data about me from these records, including AI chat histories and any copies that were shared (Art. 17 GDPR);","21":"- stop using these records or AI answers to evaluate me, as I object to this processing (Art. 21 GDPR);"};
+out.textContent=`Subject: Data protection request about AI meeting notes, ${d}\n\nDear ${org} privacy team,\n\nOn ${d} an AI notetaker recorded or summarised the meeting${topic?` "${topic}"`:''}, in which I took part or was discussed.\n\nUnder the General Data Protection Regulation, I ask you to:\n${asks.map(a=>lines[a]).join('\n')}\n\nPlease reply within one month, as Art. 12(3) GDPR requires.\n\nKind regards,\n${nm||'[your name]'}`;out.hidden=false;$('#lctl').hidden=false;$('#copied').textContent='';});
+$('#copyl').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);$('#copied').textContent='Copied';}catch(x){$('#copied').textContent='Select the text and copy it by hand.';}};
+const MY=[["The tool vendor is responsible for consent.","The organisation running the tool carries the risk; under § 201 StGB, so does the person recording."],["A banner means everyone agreed.","A notice isn't consent, and agreeing to a recording doesn't cover AI processing."],["The AI Act already bans mood labels.","The ban covers voice or face at work. Our tools judged from text, so the GDPR is the real issue."],["'Please don't record this' protects me.","All three tools kept what followed. Only stopping the notes works."]];
+$('#myths').innerHTML=MY.map(m=>`<button class="myth" aria-pressed="false"><small class="cap mono">Myth?</small><b>${esc(m[0])}</b><span class="ans" hidden>${esc(m[1])}</span></button>`).join('');
+$$('.myth').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.ans').hidden=!on;b.querySelector('small').textContent=on?'Myth. What we found:':'Myth?';});
+}
+</script>
+</body>
+</html>

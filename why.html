@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why this guide · Off the record?</title>
+<meta name="description" content="The problem behind Off the record?, what research already shows, where the law runs out, and how we tested.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.ch{min-height:auto;padding-top:120px;padding-bottom:40px}
+.page-head{padding-top:150px}
+.page-head h1{font-size:clamp(52px,8vw,120px);letter-spacing:-.03em}
+.cite{font:400 12px var(--mono);color:var(--mute);display:block;margin-top:8px}
+/* problem */
+.ps{font-size:clamp(20px,2vw,27px);line-height:1.45;max-width:38ch;margin-top:26px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{border-top:1px solid var(--soft);padding-top:14px}
+.card b{font:700 clamp(34px,3.6vw,50px)/1 var(--title);display:block;margin-bottom:8px}
+.card p{color:var(--soft);font-size:16px;margin:0}
+.origin{margin-top:40px;max-width:70ch;color:var(--soft);font-size:18px}
+.origin strong{color:var(--ink);font-weight:500}
+/* iceberg */
+.berg{position:relative;margin-top:40px;display:grid;gap:0}
+.water{position:relative;height:2px;background:linear-gradient(90deg,transparent,#3c6e91 15%,#3c6e91 85%,transparent);margin:0 0 0}
+.water span{position:absolute;right:0;top:-24px;font:400 12px var(--mono);color:#6d9fc2}
+.layer{margin:0 auto;opacity:.15;transform:translateY(16px);transition:opacity .7s,transform .7s;padding:22px clamp(18px,3vw,40px);text-align:center;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.layer.on{opacity:1;transform:none}
+.layer h3{font-size:clamp(20px,2vw,28px)}
+.layer p{max-width:60ch;margin:8px auto 0;font-size:16.5px}
+.layer .tag{font:500 12px var(--mono);color:var(--rec);letter-spacing:.04em}
+.layer button.more{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--soft);cursor:pointer}
+.layer .extra{margin-top:10px;text-align:left;max-width:62ch;margin-left:auto;margin-right:auto;font-size:15px;color:var(--soft)}
+.layer .extra p{margin:10px 0 0;font-size:15px;max-width:none}
+.tip{width:min(300px,70%);background:#f2f3f5;color:#0b0c0e;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);padding-top:34px}
+.tip .cite{color:#55585e}
+.l1{width:min(620px,92%);background:#16324a}
+.l2{width:min(800px,96%);background:#122a3f}
+.l3{width:min(960px,98%);background:#0f2334}
+.l4{width:100%;background:#0b1b29;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);padding-bottom:34px}
+/* gap */
+.gap3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.gap3 .panel b{font:700 20px var(--title);display:block}
+.gap3 .panel p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.missing{margin-top:14px;border:1px solid var(--rec);border-radius:20px;padding:clamp(18px,2vw,28px);background:rgba(255,59,48,.06)}
+.missing .tag{font:500 12px var(--mono);color:var(--rec)}
+.missing p{font-size:18px;margin-top:8px}
+.rq{margin-top:34px;font:700 clamp(22px,2.4vw,32px)/1.25 var(--title);max-width:40ch}
+.rq small{display:block;font:500 12px var(--mono);color:var(--rec);margin-bottom:10px}
+/* lifecycle */
+.life{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:30px;position:relative}
+.stage{border:1px solid var(--line);background:var(--p1);border-radius:14px;padding:14px 12px;cursor:pointer;text-align:left;min-height:110px;display:flex;flex-direction:column;gap:6px}
+.stage .no{font:500 12px var(--mono);color:var(--rec)}
+.stage b{font:700 18px var(--title)}
+.stage span{font:400 11.5px/1.45 var(--mono);color:var(--mute)}
+.stage[aria-pressed=true]{border-color:var(--ink);background:var(--p2)}
+.stagecard{margin-top:12px;min-height:96px}
+.bands{display:grid;gap:8px;margin-top:20px}
+.band{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:center}
+.band .bar2{border-radius:10px;padding:10px 14px;font-size:14.5px;background:var(--p2);border:1px dashed var(--line)}
+.band .bar2 b{font:500 13px var(--mono);color:var(--ink);margin-right:8px}
+.guides{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.guides span{font:400 12.5px var(--body);color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:30px}
+.gapc{background:var(--p1);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.gapc h3{font-size:22px}
+.gapc .k{font:500 11.5px var(--mono);color:var(--mute);display:block;margin-bottom:2px;letter-spacing:.03em}
+.gapc .k.red{color:var(--rec)}
+.gapc p{margin:0;font-size:15.5px}
+.gapc .gp{border-top:1px solid var(--line);padding-top:12px}
+/* what we did */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;counter-reset:s}
+.steps div{border-top:2px solid var(--rec);padding-top:14px}
+.steps b{font:700 20px var(--title);display:block;margin-bottom:6px}
+.steps p{color:var(--soft);font-size:15.5px;margin:0}
+.lim{columns:2;column-gap:40px;margin-top:22px;color:var(--soft);font-size:16px;padding-left:18px}
+.lim li{margin-bottom:10px;break-inside:avoid}
+/* references */
+#references{padding-bottom:70px}
+.refs{margin-top:16px;columns:2;column-gap:40px;font:400 12.5px/1.6 var(--body);color:var(--mute)}
+.refs h4{font:500 12px var(--mono);color:var(--soft);margin:18px 0 6px;break-after:avoid}
+.refs p{margin:0 0 8px;padding-left:18px;text-indent:-18px;break-inside:avoid;overflow-wrap:anywhere}
+.refs a{color:var(--mute)}
+@media(max-width:900px){.cards3,.gap3,.steps{grid-template-columns:minmax(0,1fr)}.life,.band{grid-template-columns:repeat(2,minmax(0,1fr))}.band .bar2{grid-column:1/-1!important}.lim,.refs{columns:1}}
+@media(prefers-reduced-motion:reduce){.layer{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+<a class="brand" href="index.html"><span class="dot live" aria-hidden="true"></span>SMEGuard<span class="mono">REC</span></a>
+<nav aria-label="Sections"><a href="#problem">Problem</a><a href="#iceberg">Iceberg</a><a href="#gap">Research gap</a><a href="#law">The law</a><a href="#method">What we did</a><span class="sep" aria-hidden="true"></span><a class="why" href="index.html">← Back to the guide</a></nav>
+</div><div class="prog" id="prog"></div></header>
+
+<main>
+<section class="ch page-head" id="problem"><div class="in">
+<span class="kick">Why this guide</span>
+<h1>Whole meetings go in. Only the summary gets checked.</h1>
+<p class="ps">Small and medium enterprises use AI notetakers that take in whole meetings, but they can't see or control what is kept, who receives it, or what is inferred about people. And nobody tells them where the line is.</p>
+<div class="cards3">
+<div class="card"><b>31%</b><p>of SMEs in an OECD survey of more than 5,000 firms already use generative AI. 52% of those that don't are worried about what happens to the information they would put in.</p><span class="cite">OECD, 2025</span></div>
+<div class="card"><b>1 in 3</b><p>US workers had an AI notetaker in their meetings; only about a third said they were always asked first. Reliable EU figures are still missing.</p><span class="cite">Kolmogorov Law, 2026 · US survey</span></div>
+<div class="card"><b>Everyone</b><p>on the invitation list got patient details by email after a notetaker, still linked to a former employee's calendar, joined a hospital meeting.</p><span class="cite">HR Reporter, 2026</span></div>
+</div>
+<p class="origin">We first noticed the problem in an informal group chat of people who work at marketing agencies. They recorded whole client meetings, left the notes to an AI tool, and checked only the AI summary before sending it to the client. People review the output and rarely question the input. We call this <strong>bulk input</strong>.</p>
+</div></section>
+
+<section class="ch" id="iceberg"><div class="in">
+<span class="kick">What research already shows</span>
+<h2>The summary is the tip.</h2>
+<p class="lead">Scroll down through what sits under it. Every layer is drawn from published research.</p>
+<div class="berg">
+<div class="layer tip"><span class="tag" style="color:#b3261e">ABOVE THE WATER</span><h3>What people check</h3><p>The summary.</p></div>
+<div class="water"><span>waterline</span></div>
+<div class="layer l1"><span class="tag">BULK INPUT</span><h3>Everything goes in</h3><p>Meeting tools create and keep far more context than traditional minutes.</p><span class="cite">Foscarini et al., 2022</span>
+<button class="more" aria-expanded="false">More</button><div class="extra" hidden><p>Behind a short summary sits the full audio and transcript.</p><p>In prompts to external AI, contracts, strategy, client relationships and internal know-how can be revealed without any name or email address. In a meeting, the same kinds of information go in whole, without anyone choosing them.<span class="cite">Ramrakhiyani et al., 2025 · Shropshire &amp; Cobb, 2025</span></p></div></div>
+<div class="layer l2"><span class="tag">SECONDARY USE</span><h3>Used later, about people</h3><p>Staff speak more cautiously when they fear a transcript kept to document decisions may later be used to assess them.</p><span class="cite">Cardon et al., 2023 · interviews with 50 employees in the US, China and Germany</span>
+<button class="more" aria-expanded="false">More</button><div class="extra" hidden><p>Recording helps documentation but reduces openness when sensitive topics come up.<span class="cite">Carradini et al., 2024 · survey of 428 frequent virtual-meeting participants</span></p><p>Notetakers are moving towards agents that take part in meetings, while consent, transparency and accountability haven't kept pace.<span class="cite">Saihi et al., 2026 · preprint, not peer-reviewed</span></p><p>In a simulated workplace benchmark, AI agents disclosed information that should have been withheld in 15.8–50.9% of cases. These are synthetic scenarios, not leakage rates of real notetakers.<span class="cite">Fu et al., 2026</span></p></div></div>
+<div class="layer l3"><span class="tag">ACCURACY</span><h3>Not quite what was said</h3><p>Automated transcription can misrepresent what speakers said, and people rely on the summary afterwards.</p><span class="cite">Herdiyanti, 2025</span></div>
+<div class="layer l4"><span class="tag">THE RULES</span><h3>Advice that assumes the tools can follow it</h3><p>Advice relies on policies, consent and access rights, but it doesn't ask whether the tools make those possible. The closest study reviewed vendor policies under US law, not default settings or EU law.</p><span class="cite">Carradini et al., 2024 · Faegre Drinker, 2025 · OAIC, 2024 · McCarthy et al., 2025</span></div>
+</div>
+</div></section>
+
+<section class="ch" id="gap"><div class="in">
+<span class="kick">Research gap</span>
+<h2>What existing research misses.</h2>
+<p class="lead">Existing research stays at one of three levels.</p>
+<div class="gap3">
+<div class="panel"><b>People and policy</b><p>How employees feel about recorded meetings, and what organisations should write down.</p><span class="cite">Cardon et al., 2023 · Carradini et al., 2024</span></div>
+<div class="panel"><b>Single prompts</b><p>What leaks when one person sends one request to an external AI.</p><span class="cite">Ramrakhiyani et al., 2025 · Shropshire &amp; Cobb, 2025</span></div>
+<div class="panel"><b>Synthetic benchmarks</b><p>How AI agents handle information boundaries in simulated workplace tasks.</p><span class="cite">Fu et al., 2026</span></div>
+</div>
+<div class="missing"><span class="tag">THE MISSING PIECE</span><p>Among the sources we reviewed, no study compares, by architecture, the defaults and controls that real notetaker products offer across the data lifecycle, from recording to deletion. The closest, McCarthy et al. (2025), reviewed vendor privacy policies under US recording-consent law.</p></div>
+<p class="lead" style="max-width:70ch">This matters most for SMEs. Existing recommendations assume organisations with HR, IT and legal functions. Many SMEs have none of these, and employees sometimes adopt tools themselves on free or personal plans. What they can rely on is the settings a tool offers and its public documents.</p>
+<p class="rq"><small>OUR RESEARCH QUESTION</small>What can SMEs actually verify and control across the full meeting-data lifecycle, and what risks are still left even after they change the settings?</p>
+</div></section>
+
+<section class="ch" id="law"><div class="in">
+<span class="kick">The law</span>
+<h2>Every stage has a rule.</h2>
+<p class="lead">The GDPR follows meeting data from capture to deletion. Three more rules cut across it. Tap a stage.</p>
+<div class="life" id="life"></div>
+<div class="panel stagecard" id="stagecard" aria-live="polite"></div>
+<div class="bands">
+<div class="band"><div class="bar2" style="grid-column:1/3"><b>§ 201 StGB</b>Recording the non-public spoken word without authorisation, and using or passing on such a recording, can be a criminal offence.</div></div>
+<div class="band"><div class="bar2" style="grid-column:3/6"><b>AI Act</b>Art. 5(1)(f): emotion inference at work from biometric data is banned (since 2 Feb 2025). Annex III: AI that evaluates workers is high-risk (from 2 Dec 2027). Art. 50(3): people exposed to emotion recognition must be told (since 2 Aug 2026).</div></div>
+<div class="band"><div class="bar2" style="grid-column:3/8"><b>BetrVG § 87(1) Nr. 6</b>Where there is a works council, it must agree before tools that can monitor behaviour or performance are introduced. Businesses with at least five permanent employees can set one up.</div></div>
+</div>
+<div class="guides"><span>Guidance: GDD Short Paper No. 4, Jan 2026</span><span>GDD, AI transcription of video conferences, v1.2, 2026</span><span>AEPD, Jan and Apr 2026</span><span>LfDI Baden-Württemberg, Jun 2026</span></div>
+</div></section>
+
+<section class="ch" id="runsout"><div class="in">
+<span class="kick">Where the law runs out</span>
+<h2>The rule exists. The meeting slips through.</h2>
+<p class="lead">Five places where the law says something clear, but a meeting with a notetaker falls between the lines.</p>
+<div class="gaps">
+<div class="gapc"><h3>Recording consent isn't AI consent</h3><div><span class="k">THE LAW SAYS</span><p>§ 201 StGB bans recording the non-public spoken word without authorisation. AI processing needs its own legal basis under the GDPR.</p></div><div><span class="k">IN THE MEETING</span><p>Bot-free tools give others no sign at all, and none of the nine tools gives every participant a clear notice on its own.</p></div><div class="gp"><span class="k red">THE GAP</span><p>Consent is left to whoever presses record.</p></div></div>
+<div class="gapc"><h3>Moods from text fall outside the ban</h3><div><span class="k">THE LAW SAYS</span><p>AI Act Art. 5(1)(f) bans emotion inference at work from biometric data such as voice or face.</p></div><div><span class="k">IN THE MEETING</span><p>Fireflies and Jamie gave every person a mood from the transcript text.</p></div><div class="gp"><span class="k red">THE GAP</span><p>For text-based moods, only the GDPR's general principles remain.</p></div></div>
+<div class="gapc"><h3>Talked about, not talked to</h3><div><span class="k">THE LAW SAYS</span><p>GDPR Art. 14: people whose data is collected from others usually have to be told. Exceptions apply.</p></div><div><span class="k">IN THE MEETING</span><p>The absent colleague's health remark reached the notes of all three tools. He got no notice.</p></div><div class="gp"><span class="k red">THE GAP</span><p>No tool can tell someone who was only mentioned.</p></div></div>
+<div class="gapc"><h3>A contract only on paid plans</h3><div><span class="k">THE LAW SAYS</span><p>GDPR Art. 28 requires a contract (DPA) with the provider that processes the data.</p></div><div><span class="k">IN THE MEETING</span><p>Fireflies and Zoom offer a DPA only on business plans; Tactiq only on Enterprise.</p></div><div class="gp"><span class="k red">THE GAP</span><p>An SME using a free plan for work can't meet the rule by design.</p></div></div>
+<div class="gapc"><h3>Purpose limitation without a switch</h3><div><span class="k">THE LAW SAYS</span><p>GDPR Art. 5(1)(b): data collected for meeting notes shouldn't be reused for something else, such as judging people.</p></div><div><span class="k">IN THE MEETING</span><p>All three tools answered most questions about named people.</p></div><div class="gp"><span class="k red">THE GAP</span><p>Once the notes exist, no tool we tested lets you block questions about people. Meet can switch Ask Gemini off for the call, not in Drive.</p></div></div>
+</div>
+</div></section>
+
+<section class="ch" id="method"><div class="in">
+<span class="kick">What we did</span>
+<h2>How we know.</h2>
+<div class="steps">
+<div><b>1 · Audit</b><p>Nine notetakers in three architectures (cloud bot, bot-free, native suite), checked across the data lifecycle from the product and vendor documents, with each finding labelled by how it was verified.</p></div>
+<div><b>2 · Test</b><p>Two scripted four-person meetings through Fireflies, Jamie and Google Meet with Gemini, with planted content: an off-record request, a fictional health remark, an absent colleague, German lines, slide and chat text.</p></div>
+<div><b>3 · Harden</b><p>Every free setting and team rule recorded for the three tools, with what it changes and what risk is left.</p></div>
+<div><b>4 · Map and guide</b><p>Findings mapped to the GDPR, § 201 StGB, the AI Act and BetrVG, then turned into this guide.</p></div>
+</div>
+<h3 style="margin-top:56px">Limitations</h3>
+<ul class="lim">
+<li>Two scripted meetings per tool show that something happens, not how often.</li>
+<li>No meeting was run again with the hardened settings.</li>
+<li>The test participants weren't one organisation, so internal and external roles couldn't be separated.</li>
+<li>Microsoft Teams and Zoom were reviewed from documents only.</li>
+<li>Processing on vendor servers can't be checked from outside.</li>
+<li>Whether a tool uses the voice itself can't be checked from outside.</li>
+<li>Police and large-company examples show how the tiers could apply; they aren't those organisations' policies.</li>
+<li>Free or trial plans as tested in November 2026. Settings and terms change.</li>
+</ul>
+</div></section>
+
+<section class="ch" id="references"><div class="in">
+<span class="kick">References</span>
+<div class="refs">
+<h4>Research</h4>
+<p>Cardon, P. W., Ma, H., &amp; Fleischmann, C. (2023). Recorded business meetings and AI algorithmic tools: Negotiating privacy concerns, psychological safety, and control. <i>International Journal of Business Communication, 60</i>(4), 1095–1122. <a href="https://doi.org/10.1177/23294884211037009">https://doi.org/10.1177/23294884211037009</a></p>
+<p>Carradini, S., Getchell, K., Cardon, P., Fleischmann, C., Aritz, J., &amp; Stapp, J. (2024). Evidence-based recommendations for recorded-meetings policies. <i>Business Horizons, 67</i>(1), 83–92. <a href="https://doi.org/10.1016/j.bushor.2023.08.003">https://doi.org/10.1016/j.bushor.2023.08.003</a></p>
+<p>Foscarini, F., Krucker, M., &amp; Golick, D. (2022). Meeting technologies and recordkeeping: A preliminary study. <i>Records Management Journal, 32</i>(1). <a href="https://doi.org/10.1108/RMJ-07-2021-0028">https://doi.org/10.1108/RMJ-07-2021-0028</a></p>
+<p>Fu, W., Qin, X., Zhang, J., Lin, Q., Wutschitz, L., Sim, R., Rajmohan, S., &amp; Zhang, D. (2026). CI-Work: Benchmarking contextual integrity in enterprise LLM agents. In <i>Proceedings of ACL 2026 (Industry Track)</i>. <a href="https://aclanthology.org/2026.acl-industry.103/">https://aclanthology.org/2026.acl-industry.103/</a></p>
+<p>Herdiyanti, A. (2025). Using AI meeting assistants in online data collection: Ethical implications in information systems research. <i>SAIS 2025 Proceedings</i>. <a href="https://aisel.aisnet.org/sais2025/29/">https://aisel.aisnet.org/sais2025/29/</a></p>
+<p>McCarthy, J., Sax, S., Ishio, J., Gonzalez, J., &amp; Kumar, S. (2025). The ethics and security risks of AI note-takers in the workplace. <i>International Conference on AI Research</i>. <a href="https://doi.org/10.34190/icair.5.1.4366">https://doi.org/10.34190/icair.5.1.4366</a></p>
+<p>Ramrakhiyani, N., Myalil, D., Pawar, S., Apte, M., Rajan, M. A., Saglani, D., &amp; Shaik, I. (2025). QueryShield: A platform to mitigate enterprise data leakage in queries to external LLMs. In <i>Proceedings of NAACL 2025 (Industry Track)</i> (pp. 358–369). <a href="https://aclanthology.org/2025.naacl-industry.30/">https://aclanthology.org/2025.naacl-industry.30/</a></p>
+<p>Saihi, Worrall, &amp; Bakaki. (2026). <i>AI meeting assistants: Summarization, autonomous participation, and governance</i> [Preprint]. Research Square. <a href="https://doi.org/10.21203/rs.3.rs-9271994/v1">https://doi.org/10.21203/rs.3.rs-9271994/v1</a></p>
+<p>Shropshire &amp; Cobb. (2025). A contextual analysis framework for controlling enterprise knowledge leakage. <i>WISP 2025 Proceedings</i>. <a href="https://aisel.aisnet.org/wisp2025/8/">https://aisel.aisnet.org/wisp2025/8/</a></p>
+<h4>Practice and surveys</h4>
+<p>Faegre Drinker. (2025). <i>Permission to record: Considerations for AI meeting assistants</i>. <a href="https://www.faegredrinker.com/en/insights/publications/2025/2/permission-to-record-considerations-for-ai-meeting-assistants">faegredrinker.com</a></p>
+<p>HR Reporter. (2026, January). <i>AI bot sends confidential info to hospital patients after recording doctors' meeting: IPC</i>. <a href="https://www.hrreporter.com/news/hr-news/ai-bot-sends-confidential-info-to-hospital-patients-after-recording-doctors-meeting-ipc/393766">hrreporter.com</a></p>
+<p>Kolmogorov Law. (2026, July 16). <i>AI notetakers have sat in on 1 in 3 US workers' meetings, but only a third say they were asked first</i>. Stacker. <a href="https://keyt.com/stacker-business-economy/2026/07/16/ai-notetakers-have-sat-in-on-1-in-3-us-workers-meetings-but-only-a-third-say-they-were-asked-first/">keyt.com</a></p>
+<p>OECD. (2025). <i>Generative AI and the SME workforce: New survey evidence</i>. OECD Publishing. <a href="https://doi.org/10.1787/2d08b99d-en">https://doi.org/10.1787/2d08b99d-en</a></p>
+<p>Office of the Australian Information Commissioner. (2024, updated 2025). <i>Guidance on privacy and the use of commercially available AI products</i>. <a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products">oaic.gov.au</a></p>
+<h4>Law</h4>
+<p>European Union. (2016). <i>Regulation (EU) 2016/679 (General Data Protection Regulation)</i>. <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">eur-lex.europa.eu</a></p>
+<p>European Union. (2024). <i>Regulation (EU) 2024/1689 (Artificial Intelligence Act)</i>. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">eur-lex.europa.eu</a></p>
+<p>European Union. (2026). <i>Regulation (EU) 2026/1744 (Digital Omnibus on AI)</i>. <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">eur-lex.europa.eu</a></p>
+<p>Federal Ministry of Justice, Germany. <i>Strafgesetzbuch (StGB), § 201</i>. <a href="https://www.gesetze-im-internet.de/stgb/__201.html">gesetze-im-internet.de</a></p>
+<p>Federal Ministry of Justice, Germany. <i>Betriebsverfassungsgesetz (BetrVG), § 1 and § 87</i>. <a href="https://www.gesetze-im-internet.de/betrvg/__87.html">gesetze-im-internet.de</a></p>
+<h4>Guidance</h4>
+<p>AEPD. (2026, January 14). <i>Transcripción de voz con IA: implicaciones para la protección de datos</i>. <a href="https://www.aepd.es/prensa-y-comunicacion/blog/transcripcion-de-voz-con-ai">aepd.es</a></p>
+<p>AEPD. (2026, April 20). <i>Transcripción de voz con IA (II): responsabilidad, derechos y transparencia</i>. <a href="https://www.aepd.es/prensa-y-comunicacion/blog/transcripcion-de-voz-con-ia-ii-responsabilidad-derechos-y-transparencia">aepd.es</a></p>
+<p>GDD. (2026, January). <i>GDD-Kurzpapier Nr. 4: Gesprächstranskription</i>. <a href="https://www.gdd.de/wp-content/uploads/2026/01/GDD-Kurzpapier-4-Gespraechstranskription.pdf">gdd.de</a></p>
+<p>GDD. (2026). <i>KI-gestützte Transkription von Videokonferenzen</i> (Version 1.2). <a href="https://www.gdd.de/wp-content/uploads/2026/06/KI-Protokoll_Version_1_2_2026-06-09.pdf">gdd.de</a></p>
+<p>LfDI Baden-Württemberg. (2026, June 10). <i>Datenschutz-Leitfaden für KI-Transkription von Gemeinderatssitzungen in Baden-Württemberg</i>. <a href="https://www.baden-wuerttemberg.datenschutz.de/wp-content/uploads/2026/06/Leitfaden-Ki-Transkription-Gemeinderat-260611.pdf">baden-wuerttemberg.datenschutz.de</a></p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<div><div class="fb"><span class="dot" aria-hidden="true"></span>SMEGuard · Off the record?</div><p style="margin-top:8px">Behind the Meeting Notes: Bulk Input, Data Exposure and Secondary Use of AI Meeting Assistants in SMEs</p></div>
+<div><a href="index.html">Guide</a><a href="why.html">Why this guide</a><a href="#references">References</a><a href="index.html#alltools">All tools</a></div>
+<div><p>Tested November 2026<br>Last updated 2 December 2026</p><p>Not legal advice.</p></div>
+<div class="team">A project by Akshit Kumar, Dabin Lee and Varsha Gupta · M.Sc. AI in Business, SRH University Berlin · 2026</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+/* iceberg: layers surface as you scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.35});
+$$('.layer').forEach(l=>io.observe(l));
+$$('.layer .more').forEach(b=>b.onclick=()=>{const x=b.nextElementSibling,open=x.hidden;x.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Less':'More';});
+/* lifecycle (D1 Desk Research, table 2.2.1) */
+const ST=[["Capture","Art. 5(1)(c), 6, 13","Collect only what's necessary, have a valid legal basis and tell participants. Recording a whole meeting for a few action items raises minimisation concerns."],
+["Transmit","Art. 32, 44–49","Protect data in transit and follow the rules for transfers outside the EEA. Audio and transcripts may go to external AI providers or other countries."],
+["Process","Art. 5(1)(b), 6, 9, 28","Use data only for its stated purpose and protect sensitive data. Notes made for a summary shouldn't be reused to profile staff. External providers need a processor agreement."],
+["Store","Art. 5(1)(f), 25, 32","Protect stored recordings and transcripts with access limits and security measures."],
+["Share","Art. 5(1)(b), 5(1)(f), 25","Limit who receives the notes. Sending summaries to absent invitees or external people can expose personal data unnecessarily."],
+["Retain","Art. 5(1)(e)","Keep identifiable data only as long as needed. Full recordings and transcripts may stay long after the summary is done."],
+["Delete","Art. 17, 28(3)(g)","Erase data when the conditions are met, and make sure providers delete or return it, backups included."]];
+$('#life').innerHTML=ST.map((s,i)=>`<button class="stage" aria-pressed="${i===0}" data-i="${i}"><span class="no">${i+1}</span><b>${s[0]}</b><span>GDPR ${s[1]}</span></button>`).join('');
+const show=i=>{$$('.stage').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('#stagecard').innerHTML=`<h3>${i+1} · ${esc(ST[i][0])} <span class="cap mono">GDPR ${esc(ST[i][1])}</span></h3><p style="color:var(--soft);margin-top:8px">${esc(ST[i][2])}</p>`;};
+$$('.stage').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);
+}
+</script>
+</body>
+</html>

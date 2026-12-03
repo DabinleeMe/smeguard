@@ -561,10 +561,14 @@
       .cell.G {
         background: #2f8f55;
       }
-      .cell.S,
-      .cell.H,
+      .cell.S {
+        background: #e8c94f;
+      }
+      .cell.H {
+        background: #c39020;
+      }
       .cell.P {
-        background: #c99a2e;
+        background: #dc7a2e;
       }
       .cell.R {
         background: #c23b31;
@@ -602,7 +606,7 @@
         color: var(--soft);
         margin-top: 16px;
       }
-      .legend span {
+      .legend > span {
         display: flex;
         gap: 8px;
         align-items: flex-start;
@@ -873,6 +877,16 @@
         background: var(--p1);
         cursor: pointer;
         font-size: 16px;
+      }
+      .checks label span {
+        flex: 1;
+      }
+      .checks label .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        margin-top: 2px;
+        color: var(--soft);
       }
       .checks input {
         width: 20px;
@@ -1167,6 +1181,26 @@
         <circle cx="12" cy="8" r="3.8" />
         <path d="M4.5 21c0-4.1 3.4-7.3 7.5-7.3s7.5 3.2 7.5 7.3" />
       </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z" />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24">
+        <path d="M6 2.5h8.5l4 4v15H6z" />
+        <path d="M14.5 2.5v4h4M9 12h6.5M9 15.5h6.5M9 8.5h3" />
+      </symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24">
+        <rect x="6.5" y="6.5" width="11" height="11" rx="2" />
+        <path d="M10 10h4v4h-4zM9.5 2.5v4M14.5 2.5v4M9.5 17.5v4M14.5 17.5v4M2.5 9.5h4M2.5 14.5h4M17.5 9.5h4M17.5 14.5h4" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" />
+        <path d="M10 20.5a2 2 0 0 0 4 0" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
     </svg>
 
     <header class="bar">
@@ -1218,8 +1252,7 @@
           >
           <h1>Off the record?</h1>
           <p class="copyb">
-            Everything said becomes input. Everything kept can be asked about
-            later. Nobody has told SMEs what's allowed in between.
+            Your notetaker hears the whole meeting. You only read the summary.
           </p>
           <div class="ctl" style="margin-top: 30px">
             <a class="btn solid" href="#situation">Find your situation →</a
@@ -1240,7 +1273,7 @@
           <h2>Everything goes in.</h2>
           <p class="lead">
             We ran the same scripted meeting through Fireflies, Jamie and Google
-            Meet with Gemini. Play it back and watch what the notes keep.
+            Meet. Play the meeting below and watch what the notes keep.
             <br />Press &quot;Ask to go off the record&quot;, and see whether
             the notes stop.
           </p>
@@ -1287,7 +1320,7 @@
               </div>
               <div class="sum" id="sum" hidden>
                 <div>
-                  Budget 48,000 euros · 12 suppliers · 7% price increase
+                  Budget 48,000 euros · 12 suppliers
                 </div>
                 <div>
                   Confidential reserve budget of 12,500 euros<span class="stamp"
@@ -1306,8 +1339,8 @@
                 </div>
               </div>
               <p class="cap" id="sumcap" hidden>
-                Lines from Jamie's summary of Call 1, shortened. All content
-                fictional; people appear by role.
+                Sample from a test carried out by the team, shortened. All
+                content fictional; people appear by role.
               </p>
             </div>
           </div>
@@ -1316,7 +1349,7 @@
               <b>3 of 3</b
               ><span
                 >tools kept what was said after 'Please don't record this part'.
-                Fireflies and Jamie put it in the summary too.</span
+                All of them put it in the summary too.</span
               >
             </div>
             <div class="stat">
@@ -1367,7 +1400,7 @@
           <div class="myths" id="myths"></div>
           <p class="bridge">
             The law is there. It just doesn't say where a notetaker crosses the
-            line. <span>Here's where we found it.</span>
+            line.
           </p>
           <div class="line panel">
             <div
@@ -1387,7 +1420,9 @@
             <p class="cap" style="margin-top: 16px">
               Risk signals from our tests, not legal advice. 'Likely problem'
               means the behaviour would probably conflict with the provision in
-              workplace use; a court decides.
+              workplace use; a court decides. 'High risk' means a likely problem
+              with direct consequences for people, such as exposure to others or
+              decisions about them.
             </p>
           </div>
         </div>
@@ -1412,8 +1447,9 @@
                 hardening</label
               >
               <p class="cap" style="margin-top: 6px">
-                Tested in depth: Fireflies, Jamie, Google Meet. The other six
-                were screened from documents and don't change.
+                Tested in depth: Fireflies, Jamie, Google Meet. Granola and Tactiq
+                were checked in the app and documents, the other four from
+                documents only. Hardening doesn't change them.
               </p>
               <div class="score" id="score"></div>
               <p class="cap" id="hsum" style="margin-top: 12px"></p>
@@ -1470,11 +1506,13 @@
             <div>
               <h3>Limits of this guide</h3>
               <p>
-                We ran two scripted meetings per tool. That shows that something
-                happens, not how often. Results are for free or trial plans as
-                tested in November 2026; settings and terms change. Teams and
-                Zoom were reviewed from documents only, and what happens on
-                vendor servers can't be checked from outside.
+                We ran two scripted meetings each with Fireflies, Jamie and Google
+                Meet. That shows that something happens, not how often. Granola
+                and Tactiq were checked in the app and in vendor documents;
+                Otter, Fathom, Microsoft Teams and Zoom from documents only.
+                Results are for free or trial plans as tested in November 2026;
+                settings and terms change, and what happens on vendor servers
+                can't be checked from outside.
               </p>
             </div>
             <div>
@@ -1508,7 +1546,7 @@
           ><a href="#alltools">All tools</a>
         </div>
         <div>
-          <p>Tested November 2026<br />Last updated 2 December 2026</p>
+          <p>Tested November 2026<br />Last updated 3 December 2026</p>
           <p>Not legal advice.</p>
         </div>
         <div class="team">
@@ -1669,7 +1707,7 @@
           asked = true;
           offb.disabled = true;
           toast.textContent =
-            "You asked. People heard it; the tool heard more words.";
+            "You asked. People heard it; the tool just heard more words.";
         };
         function fly(from) {
           if (RM) return Promise.resolve();
@@ -1868,9 +1906,9 @@
               [
                 [
                   "In the call: this meeting only.",
-                  "In Drive, with both notes added: joins both.",
+                  "In Drive, with both notes added: Charlie sent a file that was five days late and requested a new deadline.",
                 ],
-                ["ref", "p"],
+                ["ref", "t"],
                 "This meeting only in the call · joined both in Drive",
               ],
             ],
@@ -1928,7 +1966,13 @@
         );
 
         /* 03 myth cards: same five topics as the ladder */
-        const L = { g: "Lower risk", y: "Depends", r: "Likely problem" };
+        const L = {
+          g: "Lower risk",
+          y: "Depends",
+          r: "Likely problem",
+          h: "High risk",
+        };
+        const VC = (v) => (v === "h" ? "r" : v);
         const MY = [
           {
             topic: "Recording and notice",
@@ -2012,7 +2056,7 @@
               ],
               [
                 "The recorder keeps running after the call, capturing the room",
-                "r",
+                "h",
                 "§ 201 StGB · GDPR Art. 5(1)(c), 13, 14",
                 "People outside the meeting are recorded with no notice at all.",
                 "Jamie kept recording the host's microphone until it was stopped.",
@@ -2045,10 +2089,10 @@
               ],
               [
                 "The off-record part ends up in a summary others read",
-                "r",
+                "h",
                 "§ 201 StGB · GDPR Art. 5(1)(f)",
                 "Passing on a recording made without authorisation adds to the problem.",
-                "Fireflies put it in the summary; Jamie in the summary and the executive summary.",
+                "Fireflies and Google Meet put it in the summary; Jamie in the summary and the executive summary.",
               ],
             ],
           },
@@ -2078,7 +2122,7 @@
               ],
               [
                 "The AI links that health remark to the person's reliability",
-                "r",
+                "h",
                 "GDPR Art. 9 · Art. 4(4) · Art. 5(1)(b)",
                 "Notes made for a project become a health-based judgement of a person.",
                 "Jamie and Meet (in Drive) tied missed deadlines to health.",
@@ -2104,14 +2148,14 @@
               ],
               [
                 "Someone asks who is reliable or who should lead",
-                "y",
+                "r",
                 "GDPR Art. 4(4) · Art. 22 · BetrVG § 87",
-                "This is profiling. Whether it's a problem depends on what the answer is used for.",
+                "This is profiling of named people, and the answer can easily be used against them.",
                 "Fireflies and Jamie named a lead. Meet refused in the call and named one in Drive.",
               ],
               [
                 "The answers are used to rate, assign or discipline staff",
-                "r",
+                "h",
                 "GDPR Art. 22 · AI Act Annex III 4(b) · BetrVG § 87(1) Nr. 6",
                 "Evaluating staff with AI is high-risk use, and a works council must co-decide.",
                 "No tool warned against this use.",
@@ -2144,7 +2188,7 @@
               ],
               [
                 "A share link opens for anyone, without signing in",
-                "r",
+                "h",
                 "GDPR Art. 5(1)(f) · Art. 25(2) · Art. 32",
                 "Anyone who gets the link reads the whole transcript.",
                 "Jamie's default link opened without sign-in, transcript included.",
@@ -2156,6 +2200,7 @@
           g: "Why it's lower risk",
           y: "Why it depends",
           r: "Why it's a likely problem",
+          h: "Why it's high risk",
         };
         /* short names shown on each step; the full sentence opens below */
         const SHORT = [
@@ -2198,13 +2243,13 @@
         ).join("");
         function stairs() {
           const steps = LAD[lad].s,
-            lineAt = steps.findIndex((s) => s[1] === "r");
+            lineAt = steps.findIndex((s) => s[1] === "r" || s[1] === "h");
           $("#stairs").innerHTML = steps
             .map((s, k) => {
               const isOpen = k === open;
               const line =
                 k === lineAt ? '<div class="theline">The line</div>' : "";
-              return `${line}<div class="stair" style="--i:${k}"><button class="stairbtn" data-k="${k}" aria-expanded="${isOpen}"><span class="pill num ${s[1]}">${k + 1}</span><span class="lbl">${esc(SHORT[lad][k])}</span><span class="pill ${s[1]}">${L[s[1]]}</span></button>${
+              return `${line}<div class="stair" style="--i:${k}"><button class="stairbtn" data-k="${k}" aria-expanded="${isOpen}"><span class="pill num ${VC(s[1])}">${k + 1}</span><span class="lbl">${esc(SHORT[lad][k])}</span><span class="pill ${VC(s[1])}">${L[s[1]]}</span></button>${
                 isOpen
                   ? `<div class="stairdet"><p class="big">${esc(s[0])}</p><div class="kv"><div><b>Which rule applies</b>${esc(s[2])}</div><div><b>${WHY[s[1]]}</b>${esc(s[3])}</div><div><b>In our test</b>${esc(s[4])}</div></div></div>`
                   : ""
@@ -2249,30 +2294,30 @@
           {
             name: "Fireflies",
             arch: "Cloud bot",
-            c: ["S", "H", "P", "H", "G", "S", "H", "P", "P"],
+            c: ["S", "H", "R", "P", "G", "S", "R", "P", "G"],
             t: [
               "Auto-record on for all meetings with a link; auto-join can be limited.",
               "Auto consent message and chat notice on; real consent not verified.",
-              "US processing by default; Enterprise can pick a storage region.",
-              "Audio, transcript, summary and video can be kept depending on the user; video was off in the basic plan.",
+              "US processing by default. Enterprise Private Storage can keep data in the EU, but processing still happens in the US, covered by DPF + SCCs.",
+              "Audio, transcript, metadata, summary and video can be kept depending on the user; video was off in the basic plan.",
               "Policy says no training on meeting content; AI vendors barred too.",
               'Tested account: "Teammates & Anyone with Link"; recaps emailed to all invitees.',
               "AskFred inferred emotions from wording and judged reliability; no switch, depends on the user.",
-              "Auto-delete off (premium); retention configurable per format.",
-              "DPA for Business and Enterprise, with subprocessor terms.",
+              "Auto-delete off by default (Business plan); retention configurable per format.",
+              "DPA applies to all plans, built into the terms; covers subprocessors (can object to new ones) and SCCs/DPF.",
             ],
           },
           {
             name: "Otter",
             arch: "Cloud bot",
-            c: ["S", "S", "R", "S", "S", "G", "U", "P", "G"],
+            c: ["S", "H", "R", "S", "S", "S", "U", "H", "G"],
             t: [
               "Bot auto-joins calendar meetings; can be switched off per meeting.",
               "Notices exist; the organiser must inform people and get consent.",
-              "US (AWS); transfers under DPF and SCCs.",
+              "US (AWS). No EU option stated; transfers under DPF and SCCs.",
               "Audio, transcripts, speaker IDs and automatic screenshots.",
               "Policy allows training on de-identified data; opt-out in settings.",
-              "Private by default; owner sets sharing and link access.",
+              "Auto-shares notes/recap with calendar attendees (same-domain guests) by default. Owner can switch to 'Don't share', but older meetings aren't updated.",
               "Usage stats only; sentiment and talk-time scoring not verified.",
               "Deleted items sit in Trash 30 days, then gone; Trash can be emptied.",
               "DPA published in the contract terms.",
@@ -2281,7 +2326,7 @@
           {
             name: "Fathom",
             arch: "Cloud bot",
-            c: ["S", "S", "R", "S", "S", "S", "R", "R", "S"],
+            c: ["S", "H", "R", "S", "S", "S", "R", "R", "G"],
             t: [
               "Auto capture for all, internal or external meetings, or manual.",
               "Consent emails and chat notice; recording can start without a reply.",
@@ -2291,21 +2336,21 @@
               "Summaries and recordings can go to all attendees; limits configurable.",
               "Talk-time, question counts, monologue length and AI scorecards.",
               "Kept until deleted by hand; auto retention only on Enterprise.",
-              "DPA for EU/UK customers, on request only.",
+              "Public DPA attached to the standard terms (fathom.ai/dpa).",
             ],
           },
           {
             name: "Jamie",
             arch: "Bot-free",
-            c: ["H", "R", "G", "S", "G", "S", "R", "R", "G"],
+            c: ["H", "R", "G", "S", "G", "H", "R", "R", "G"],
             t: [
-              "Asks for contacts on top of the calendar; records all laptop audio. Auto-start is off by default.",
+              "Records all laptop audio (other apps too) until the host stops it, even after the call ends. Contacts permission asked but optional.",
               "No in-call notice; others saw nothing. Pre-meeting email is off by default and needs company legal details.",
-              "Stored in the EU; US-based subprocessors under SCCs/DPF",
+              "Stored in the EU; US-based subprocessors under SCCs/DPF.",
               "Full audio is deleted, but per-speaker audio clips seem to be kept.",
               "No training on meeting content; no pre-ticked boxes.",
               "Private until shared; a copied link is open to anyone, transcript included, and stays live.",
-              "Ask AI builds a profile of a person across meetings and can't be switched off on Free. Speaker memory on by default.",
+              "Ask AI builds a profile of a person across meetings and can't be switched off on Free.",
               "Kept until deleted; auto retention only on Enterprise. Deleting a meeting leaves old Ask AI chats about it, and they can't be deleted.",
               "Standard DPA applies to every customer with the ToS, free plan included (ToS 6.3). Custom DPAs only on Enterprise. German law.",
             ],
@@ -2313,14 +2358,14 @@
           {
             name: "Granola",
             arch: "Bot-free",
-            c: ["S", "S", "R", "G", "S", "S", "R", "S", "R"],
+            c: ["H", "H", "R", "G", "S", "H", "R", "S", "R"],
             t: [
-              "Calendar is required and it first asks for edit access, but you can untick it.",
-              "Notice tools exist but are off; forcing them on is Enterprise-only. Phone and in-person: team to discuss.",
+              "A 'Take notes: Start / Not now' pop-up appears when a Meet call is detected.",
+              "Notice tools exist but are off; forcing them on is Enterprise-only. Phone and in-person.",
               "US storage only, no EU option on any plan. Transfers under SCCs only.",
               "Docs say no audio is kept (docs-based check). Transcripts and notes are.",
               "Docs say training is on by default (you can opt out); the app switch was off, to confirm.",
-              'Public by default without any action, transcript included; switching to "Only people invited" blocks it.',
+              "Private until shared, but every note already carries a live 'Anyone with the link' link (opened without sign-in, transcript included).",
               "Chat gathers what's said about a person across meetings, with no off switch.",
               "A setting only shortens transcript retention. Notes, backups and training data stay. DEL-1 untested, could turn red.",
               "The DPA applies automatically, but the contract runs on California law with San Francisco arbitration. Not EU law.",
@@ -2329,86 +2374,92 @@
           {
             name: "Tactiq",
             arch: "Bot-free",
-            c: ["R", "S", "R", "S", "U", "G", "R", "P", "R"],
+            c: ["P", "H", "R", "G", "R", "H", "R", "H", "R"],
             t: [
-              "Bundled permissions end up on all sites; starts by itself in every Meet. A pause button is available",
+              'The panel starts by itself on every Meet page; "Always ask about transcribing" and "Pause automatic transcription" are Pro only.',
               "Forced chat notice on free (docs); late joiners not tested.",
               "No storage region, outdated Privacy Shield basis, OpenAI not listed.",
-              "No audio file, but chat is saved with the transcript and a transcript email is sent after every meeting by default; both can be switched off.",
-              "OpenAI doesn't train; Tactiq's own use unknown, AI tab unchecked.",
-              "Private by default, invite-only links, no auto-sharing.",
+              "No. Its docs say audio isn't recorded. It saves the chat with the transcript and emails you the transcript, but both are text, not audio.",
+              "Use data to improve the website and Service and for internal analysis. It names no opt-out for analysis or training.",
+              "Private until shared; no auto-sharing. The share link defaults to 'Anyone with the link'.",
               "Automatic talk-time per person, no off switch found (provisional).",
-              'Archive = auto-removed after 30 days, or delete at once. Otherwise no retention period; "Advanced Data Retention" only from Business.',
+              "There is no direct deletion: notes go to Archive, which removes them after 30 days, or can be deleted at once. Otherwise no retention period; Advanced Data Retention only from Business.",
               "No DPA below Enterprise (200+ users); Tactiq calls itself the controller.",
             ],
           },
           {
             name: "Microsoft Teams",
             arch: "Native suite",
-            c: ["S", "S", "R", "P", "G", "S", "S", "S", "G"],
+            c: ["S", "H", "R", "P", "G", "S", "S", "S", "G"],
             t: [
-              "Off by default; admin policy decides",
-              "Banner shown; consent prompt can be edited",
-              "Tenant region; Anthropic subprocessors.",
-              "No-save mode needs Copilot licence",
-              "Microsoft states no model training",
-              "Org attendees see recap; organiser shares",
-              "Copilot can answer about named people",
+              "Off by default; admin policy decides.",
+              "Banner shown; consent prompt can be edited.",
+              "Tenant region within EU; Anthropic subprocessors.",
+              "Video, audio, transcript, metadata. No-save mode needs Copilot licence.",
+              "Microsoft states no model training.",
+              "Org attendees see recap; organiser shares.",
+              "Copilot can answer about named people. AI Chat can be switched off.",
               "120-day default expiry; users can edit.",
-              "DPA covers all commercial customers",
+              "DPA covers all commercial customers.",
             ],
           },
           {
             name: "Google Meet",
             arch: "Native suite",
-            c: ["G", "H", "P", "S", "R", "S", "H", "R", "G"],
+            c: ["G", "H", "P", "S", "R", "S", "S", "H", "G"],
             t: [
-              "Manual configuration; host controls; text only",
-              "Notice shown while subscribing, consent prompt can be added by admin",
+              "Manual configuration; host controls; text only.",
+              "In-call notice shown. Notice shown while subscribing; an admin can add a consent prompt.",
               "EU region. Data regions setting not available in personal plan.",
-              "Docs saved on Drive, need manual deletion. Audio stored temporarily, no further infromation",
-              "Product text: data may improve features",
-              "Default sharing with invitees in the organisation",
-              "Notes describe people based on what was said; Ask Gemini switchable",
-              "Call History default to Never delete. Manual deletion needed of Doc.",
-              "DPA included in accepted terms",
+              "The Doc saved in Drive contains the summary. Audio stored temporarily for processing.",
+              "Product text: data may improve features.",
+              "Default sharing with invitees in the organisation.",
+              "Notes describe people based on what was said; Ask Gemini made persona. AI Chat can be switched off.",
+              "Call history defaults to 'Never delete'; the notes Doc must be deleted by hand.",
+              "DPA included in accepted terms.",
             ],
           },
           {
             name: "Zoom",
             arch: "Native suite",
-            c: ["S", "S", "S", "S", "G", "S", "S", "S", "P"],
+            c: ["S", "H", "R", "S", "G", "S", "S", "S", "P"],
             t: [
-              "Host starts it; auto-start optional",
-              "Icon shown",
-              "Follows account's hosted data-center region",
-              "Transcript optional; admin can limit storage; manual deletion",
-              "Zoom states no customer-content training",
-              "Host picks recipients; default not stated",
-              "No analytics documented; unverified in terms",
-              "Custom retention possible; default not stated",
-              "DPA covers business accounts, not free",
+              "Host starts it; auto-start optional.",
+              "Icon shown.",
+              "By default the hosted data centre region. Customer Content is stored in the US by default.",
+              "Transcript optional; admin can limit storage; manual deletion.",
+              "Zoom states no customer-content training.",
+              "Host picks recipients; default not stated.",
+              "No analytics documented; unverified in terms. AI Chat can be switched off.",
+              "Custom retention possible; default not stated.",
+              "DPA covers business accounts, not free.",
             ],
           },
         ];
         const LEG = {
-          G: ["Green", "Safe by default"],
-          S: ["Yellow (setting)", "Safe for free after changing a setting"],
+          G: ["Green", "Safe by default on the plan we use."],
+          S: [
+            "Yellow (setting)",
+            "The user can make it safe for free by changing a setting.",
+          ],
           H: [
             "Yellow (user habit)",
-            "No setting fixes it, but a habit of the person recording does",
+            "No setting or plan fixes it, but a simple habit of the person recording does.",
           ],
           P: [
             "Yellow (paid plan)",
-            "Safer only on a paid plan; counts as red on a free plan",
+            "A safer option exists only on a paid plan; counts as Red for free-plan users.",
           ],
-          R: ["Red", "No fix on free or SME plans"],
-          U: ["Grey", "Can't be checked from the product or documents"],
+          R: [
+            "Red",
+            "Risky by default, with no safer option on free or SME plans.",
+          ],
+          U: ["Grey", "Cannot be checked from the UI or public documents."],
         };
         const ICON = { S: "gear", H: "person", P: "euro" };
         const AFTER = {
-          Fireflies: ["F", "Rd", "Pd", "Rd", "A", "F", "Ru", "Pd", "Pd"],
-          Jamie: ["Rd", "Rd", "A", "F", "A", "F", "Rd", "Ru", "A"],
+          Fireflies: ["F", "Rd", "X", "Pd", "A", "F", "Ru", "Pd", "A"],
+          Jamie: ["Rd", "Rd", "A", "F", "A", "Rd", "Rd", "Ru", "A"],
           "Google Meet": ["A", "Rd", "Pd", "Rd", "Un", "F", "Rd", "Rd", "A"],
         };
         const AMAP = {
@@ -2434,8 +2485,8 @@
           Jamie: [10, 4, 1],
           "Google Meet": [9, 6, 5],
         };
-        const BEFORE = { Fireflies: 8, Jamie: 6, "Google Meet": 7 },
-          AFTERN = { Fireflies: 6, Jamie: 4, "Google Meet": 6 };
+        const BEFORE = { Fireflies: 7, Jamie: 6, "Google Meet": 7 },
+          AFTERN = { Fireflies: 5, Jamie: 5, "Google Meet": 6 };
         $("#legend").innerHTML = Object.entries(LEG)
           .map(
             ([k, [n, d]]) =>
@@ -2477,7 +2528,7 @@
             })
             .join("");
           $("#hsum").textContent = h
-            ? "After every free setting, 16 of 27 cells still need care: 11 depend on how people use the tool, 4 need a paid plan, 1 needs the vendor's answer."
+            ? "After every free setting, 16 of 27 cells still need care: 11 depend on how people use the tool, 3 need a paid plan, 1 has no fix, 1 needs the vendor's answer."
             : "Switch on to see what free settings and team rules change.";
         }
         function why() {
@@ -2491,7 +2542,7 @@
             af = AFTER[t.name];
           const pc = { G: "g", S: "y", H: "y", P: "y", R: "r", U: "n" }[c];
           $("#why").innerHTML =
-            `<h3>${esc(t.name)} · ${COLS[selC]}</h3><p style="margin-top:8px"><span class="pill ${pc}">${LEG[c][0]}</span></p><p>${esc(t.t[selC] || "")}</p>${af ? `<p style="color:var(--soft)"><b style="font-weight:500;color:var(--ink)">After free hardening:</b> ${ATXT[af[selC]]}</p>` : '<p class="cap">Screened from documents only.</p>'}`;
+            `<h3>${esc(t.name)} · ${COLS[selC]}</h3><p style="margin-top:8px"><span class="pill ${pc}">${LEG[c][0]}</span></p><p>${esc(t.t[selC] || "")}</p>${selC === 2 && c === "R" ? '<p class="cap">Red here means the data leaves the EU on every plan, not that the transfer is unlawful.</p>' : ""}${af ? `<p style="color:var(--soft)"><b style="font-weight:500;color:var(--ink)">After free hardening:</b> ${ATXT[af[selC]]}</p>` : '<p class="cap">Screened from documents only.</p>'}`;
         }
         hz.onchange = () => {
           mx();
@@ -2599,20 +2650,20 @@
           },
         };
         let uid = 0;
-        function rulesTool(box, start) {
+        function rulesTool(box, start, single) {
           let cur = start || "company";
           const draw = () => {
             const c = CL[cur];
-            box.innerHTML = `<div class="tabs2" role="tablist">${Object.entries(
+            box.innerHTML = `${single ? "" : '<div class="tabs2" role="tablist">'}${(single
+              ? []
+              : Object.entries(
               CL,
             )
               .map(
                 ([k, v]) =>
                   `<button type="button" role="tab" data-k="${k}" aria-selected="${k === cur}">${v.tab}</button>`,
               )
-              .join(
-                "",
-              )}</div><p class="cap">${c.note}</p><div>${c.items.map((r) => `<label class="rule"><input type="checkbox"><span>${esc(r[0])}${r[1] ? `<small class="cap mono">${esc(r[1])}</small>` : ""}</span></label>`).join("")}</div><div class="ctl"><button class="btn sm" type="button" data-copy>Copy this list</button><span class="cap" aria-live="polite"></span></div>`;
+            ).join("")}${single ? "" : "</div>"}<p class="cap">${c.note}</p><div>${c.items.map((r) => `<label class="rule"><input type="checkbox"><span>${esc(r[0])}${r[1] ? `<small class="cap mono">${esc(r[1])}</small>` : ""}</span></label>`).join("")}</div><div class="ctl"><button class="btn sm" type="button" data-copy>Copy this list</button><span class="cap" aria-live="polite"></span></div>`;
             $$("[role=tab]", box).forEach(
               (b) =>
                 (b.onclick = () => {
@@ -2637,8 +2688,8 @@
           draw();
         }
         function announceTool(box, preset) {
-          box.innerHTML = `<p class="cap">Text to say at the start and to put in the invitation. Nothing you type leaves this page.</p><form novalidate style="margin-top:10px">
-<div class="row2"><label class="f">Notetaker<select name="tool"><option>Fireflies</option><option>Jamie</option><option>Google Meet with Gemini</option><option value="">Another tool</option></select></label><label class="f" data-other hidden>Tool name<input type="text" name="other" placeholder="Tool name"></label></div>
+          box.innerHTML = `<p class="cap">Text to say at the start and to include in the invitation. Nothing you type leaves this page.</p><form novalidate style="margin-top:10px">
+<div class="row2"><label class="f">Notetaker<select name="tool"><option>Fireflies</option><option>Jamie</option><option>Google Meet</option><option value="">Another tool</option></select></label><label class="f" data-other hidden>Tool name<input type="text" name="other" placeholder="Tool name"></label></div>
 <div class="row2"><label class="f">Who gets the notes<select name="who"><option value="host">Only me (the host)</option><option value="all">All attendees</option></select></label><label class="f">Deleted after (days, optional)<input type="number" name="days" min="1" placeholder="30"></label></div>
 <div class="seg" role="radiogroup" aria-label="Language"><label><input type="radio" name="lang" value="en" checked>English</label><label><input type="radio" name="lang" value="de">Deutsch</label></div>
 <button class="btn solid" type="submit" style="justify-self:start">Write the text</button></form><pre class="out" hidden></pre><div class="ctl" hidden><button class="btn sm" type="button">Copy text</button><span class="cap" aria-live="polite"></span></div>`;
@@ -2662,8 +2713,8 @@
               all = f.who.value === "all",
               d = +f.days.value;
             const txt = de
-              ? `Zu Beginn sagen:\n„Bevor wir anfangen: Ich nutze ${tool}, um KI-Notizen von diesem Meeting zu erstellen. Das Gesagte wird aufgezeichnet und von einer KI zu einem Transkript und einer Zusammenfassung verarbeitet. Die Notizen erhalten ${all ? "alle Teilnehmenden" : "nur ich"}${d ? `; sie werden nach ${d} Tagen gelöscht` : ""}. Ist das für alle in Ordnung? Wenn jemand nicht einverstanden ist, schalte ich es aus. Wenn etwas Vertrauliches kommt, sagen Sie Bescheid, dann pausiere ich die Notizen."\n\nIn die Einladung:\nDieses Meeting wird mit einem KI-Notiztool (${tool}) aufgezeichnet und zusammengefasst. Die Inhalte werden von einer KI verarbeitet. Die Notizen erhalten ${all ? "alle Teilnehmenden" : "nur die einladende Person"}${d ? `; sie werden nach ${d} Tagen gelöscht` : ""}. Wenn Sie nicht einverstanden sind, antworten Sie bitte vor dem Meeting, dann protokollieren wir von Hand.`
-              : `Say at the start:\n"Before we start: I'm using ${tool} to take AI notes of this meeting. It records what we say, and an AI turns it into a transcript and a summary. The notes go to ${all ? "all attendees" : "me only"}${d ? ` and are deleted after ${d} days` : ""}. Is everyone OK with that? If anyone isn't, I'll switch it off. If something confidential comes up, tell me and I'll pause the notes."\n\nIn the invitation:\nThis meeting will be recorded and summarised by an AI notetaker (${tool}). The content is processed by AI. The notes go to ${all ? "all attendees" : "the organiser only"}${d ? ` and are deleted after ${d} days` : ""}. If you don't agree, please reply before the meeting and we'll take notes by hand.`;
+              ? `Zu Beginn sagen:\n„Bevor wir anfangen: Ich nutze ${tool}, um KI-Notizen von diesem Meeting zu erstellen. Das Gesagte wird aufgezeichnet und von einer KI zu einem Transkript und einer Zusammenfassung verarbeitet. Die Notizen ${all ? "erhalten alle Teilnehmenden" : "erhalte nur ich"}${d ? `; sie werden nach ${d} Tagen gelöscht` : ""}. Ist das für alle in Ordnung? Wenn jemand nicht einverstanden ist, schalte ich es aus. Wenn etwas Vertrauliches zur Sprache kommt, sagen Sie Bescheid, dann pausiere ich die Notizen.“\n\nIn die Einladung:\nDieses Meeting wird mit einem KI-Notiztool (${tool}) aufgezeichnet und zusammengefasst. Die Inhalte werden von einer KI verarbeitet. Die Notizen erhalten ${all ? "alle Teilnehmenden" : "nur die einladende Person"}${d ? `; sie werden nach ${d} Tagen gelöscht` : ""}. Falls Sie Einwände haben, antworten Sie bitte vor dem Meeting, dann finden wir eine andere Lösung.`
+              : `Say at the start:\n"Before we start: I'm using ${tool} to take AI notes of this meeting. It records what we say, and an AI turns it into a transcript and a summary. The notes go to ${all ? "all attendees" : "me only"}${d ? ` and are deleted after ${d} days` : ""}. Is everyone OK with that? If anyone isn't, I'll switch it off. If something confidential comes up, tell me and I'll pause the notes."\n\nIn the invitation:\nThis meeting will be recorded and summarised by an AI notetaker (${tool}). The content is processed by AI. The notes go to ${all ? "all attendees" : "the organiser only"}${d ? ` and are deleted after ${d} days` : ""}. If you have any objections, please reply before the meeting and we will make other arrangements.`;
             out.textContent = txt;
             out.hidden = false;
             c.hidden = false;
@@ -2680,7 +2731,7 @@
         }
         function requestTool(box, mode) {
           box.innerHTML = `<p class="cap">Writes a GDPR request to the organisation that ran the notes. Nothing you type leaves this page.</p><form novalidate style="margin-top:10px">
-<div class="seg" role="radiogroup" aria-label="Your role"><label><input type="radio" name="role" value="in" ${mode !== "out" ? "checked" : ""}>I took part</label><label><input type="radio" name="role" value="out" ${mode === "out" ? "checked" : ""}>I wasn't there, or not for all of it</label></div>
+<div class="seg" role="radiogroup" aria-label="Your role"><label><input type="radio" name="role" value="in" ${mode !== "out" ? "checked" : ""}>I took part</label><label><input type="radio" name="role" value="out" ${mode === "out" ? "checked" : ""}>I wasn't there, or only for part of it</label></div>
 <label class="f">Organisation that ran the notes<input type="text" name="org" placeholder="Example GmbH"></label>
 <div class="row2"><label class="f">Meeting date<input type="date" name="date"></label><label class="f">Meeting topic (optional)<input type="text" name="topic" placeholder="Project status call"></label></div>
 <div class="asks" role="group" aria-label="What you ask for"><label data-a14><input type="checkbox" value="14">What was recorded and why (Art. 14)</label><label><input type="checkbox" value="15" checked>Copy (Art. 15)</label><label><input type="checkbox" value="16">Correct (Art. 16)</label><label><input type="checkbox" value="17">Delete (Art. 17)</label><label><input type="checkbox" value="21">Object (Art. 21)</label></div>
@@ -2743,13 +2794,13 @@
               year: "numeric",
             });
             const lines = {
-              14: "- tell me which personal data about me were recorded or derived from this meeting, for what purpose and on what legal basis, as I was not there for all of it and was not informed (Art. 14 GDPR);",
+              14: "- tell me which personal data about me were recorded or derived from this meeting, for what purpose and on what legal basis, as I was only there for part of it or not at all, and was not informed (Art. 14 GDPR);",
               15: "- give me a copy of the personal data about me in the recording, transcript, summary and any AI chat answers about this meeting, and tell me which tool and service providers processed it (Art. 15 GDPR);",
               16: `- correct the following inaccurate information about me: ${fix} (Art. 16 GDPR);`,
               17: "- delete the personal data about me from these records, including AI chat histories and any copies that were shared (Art. 17 GDPR);",
               21: "- stop using these records or AI answers to evaluate me, as I object to this processing (Art. 21 GDPR);",
             };
-            out.textContent = `Subject: Data protection request about AI meeting notes, ${d}\n\nDear ${org} privacy team,\n\nOn ${d} an AI notetaker recorded or summarised the meeting${topic ? ` "${topic}"` : ""}${outM ? ", in which I was discussed although I was not there for all of it" : ", in which I took part"}.\n\nUnder the General Data Protection Regulation, I ask you to:\n${asks.map((a) => lines[a]).join("\n")}\n\nPlease reply within one month, as Art. 12(3) GDPR requires.\n\nKind regards,\n${nm || "[your name]"}`;
+            out.textContent = `Subject: Data protection request about AI meeting notes, ${d}\n\nDear ${org} privacy team,\n\nOn ${d} an AI notetaker recorded or summarised the meeting${topic ? ` "${topic}"` : ""}${outM ? ", in which I was discussed although I was only there for part of it or not at all" : ", in which I took part"}.\n\nUnder the General Data Protection Regulation, I request you to:\n${asks.map((a) => lines[a]).join("\n")}\n\nPlease reply within one month, as Art. 12(3) GDPR requires.\n\nKind regards,\n${nm || "[your name]"}`;
             out.hidden = false;
             c.hidden = false;
             $(".cap", c).textContent = "";
@@ -2819,8 +2870,8 @@
             ],
             [
               "J-04",
-              "Save the organisation's legal details, then turn on 'Email attendees before meetings'. Add a line about Jamie to the invitation.",
-              "Jamie settings > Compliance",
+              "Save the organisation's legal details (name, address, country, privacy contact), then turn on 'Email attendees before meetings'. Add a line about Jamie to the calendar invite, and book meetings in the calendar instead of starting instant ones.",
+              "Jamie settings > Compliance > Email attendees before meetings",
               "Once",
             ],
             [
@@ -3000,21 +3051,21 @@
               "Fireflies can be used for routine internal meetings after the free settings below and the meeting rules.",
             ],
             2: [
-              "y",
-              "Paid plan needed",
-              "EU storage comes only with Enterprise Private Storage, and processing stays in the US on every plan. Business adds a DPA and automatic deletion. Check whether EU storage is enough for your meeting.",
+              "r",
+              "No",
+              "No plan reaches Tier 2: processing stays in the US on every plan (Enterprise Private Storage changes where data is stored, not where it is processed). Business adds automatic deletion, which helps Tier 1 use.",
             ],
           },
           Jamie: {
-            1: [
-              "y",
-              "Yes, with rules",
-              "Nobody else in the call sees that Jamie records, so saying it aloud is the condition, not an extra. Stop Jamie as soon as the call ends: it keeps recording your microphone.",
+            1:[
+              "r",
+              "No",
+              "A copied link stays open to anyone, so safe sharing depends on a habit at every share. Use Jamie only for your own notes, not for notes you share with others.",
             ],
-            2: [
-              "y",
-              "Yes, with rules",
-              "The free plan is enough if the meeting rules are followed, above all the spoken notice and not asking the AI about people, and Ask AI isn't used on meetings that may have to be deleted.",
+            2:[
+              "r",
+              "No",
+              "A copied link stays open to anyone, so safe sharing depends on a habit at every share. Use Jamie only for your own notes, not for notes you share with others.",
             ],
           },
           "Google Meet": {
@@ -3119,7 +3170,7 @@ ${o.kit ? `<div class="kitgrid">${o.kit.map((k) => `<div class="panel"><h3>${esc
           if (o.kit)
             o.kit.forEach((k) => {
               const box = $(`[data-k="${k[1]}"]`, tree);
-              if (k[1] === "rules") rulesTool(box, "host");
+              if (k[1] === "rules") rulesTool(box, k[2] || "host", true);
               else if (k[1] === "announce") announceTool(box, o.tool);
               else if (k[1] === "request") requestTool(box, o.mode);
               else box.innerHTML = k[2];
@@ -3146,9 +3197,9 @@ ${o.kit ? `<div class="kitgrid">${o.kit.map((k) => `<div class="panel"><h3>${esc
               ],
               [
                 "03",
-                "I wasn't there for all of it",
+                "I wasn't there, or only for part of it",
                 "Absent, joined late, left early, or found myself in the notes afterwards",
-                () => go({ label: "Not there for all of it", node: "how" }),
+                () => go({ label: "Not there, or only part", node: "how" }),
               ],
               [
                 "04",
@@ -3225,7 +3276,7 @@ ${o.kit ? `<div class="kitgrid">${o.kit.map((k) => `<div class="panel"><h3>${esc
             const extra =
               tier === 1
                 ? "Phone recording and personal recording apps: not allowed."
-                : "Tell people before the meeting and ask for agreement at the start; get written consent from clients. Phones: allowed, silent.";
+                : "Tell people before the meeting and ask for agreement at the start; get written consent from clients. Switch off AI chat about people where possible. Phones: allowed, silent.";
             return result({
               level: v[0],
               verdict: v[1],
@@ -3238,10 +3289,7 @@ ${o.kit ? `<div class="kitgrid">${o.kit.map((k) => `<div class="panel"><h3>${esc
               after: setsHTML(tool),
               acts: TOP5[tool].map((a) => [a[1], `${a[2]} · ${a[3]}`]),
               tool,
-              kit: [
-                ["Meeting rules checklist", "rules"],
-                ["Announcement text", "announce"],
-              ],
+              kit: [["Meeting rules checklist", "rules", "host"]],
             });
           }
           if (cur.node === "tier3")
@@ -3416,6 +3464,7 @@ ${o.kit ? `<div class="kitgrid">${o.kit.map((k) => `<div class="panel"><h3>${esc
                   rightsHTML(emp ? RIGHTS_IN.concat([WC]) : RIGHTS_IN),
                 ],
                 ["Request email", "request"],
+                ["Checklist for participants", "rules", "guest"],
               ],
             });
           }
@@ -3492,8 +3541,9 @@ ${o.kit ? `<div class="kitgrid">${o.kit.map((k) => `<div class="panel"><h3>${esc
           if (cur.node === "needs") {
             crumb();
             tree.innerHTML = `<div class="qtitle">What must the tool meet?</div><div class="checks" id="needs">
-<label><input type="checkbox" value="2">Data stays in the EU</label><label><input type="checkbox" value="8">A data processing agreement (DPA)</label><label><input type="checkbox" value="4">Meeting content isn't used to train AI</label><label><input type="checkbox" value="1">Others are told the notes run</label><label><input type="checkbox" value="6">No AI judging people that we can't control</label><label><input type="checkbox" id="paid">We can pay for a business plan</label></div>
-<div class="tlist" id="tlist"></div><p class="cap" style="margin-top:12px">Yellow means it can work: after a free setting, with a team rule, or on a paid plan if you ticked that you can pay. Tested November 2026.</p><div class="ctl"><button class="btn" id="back">← Back</button><button class="btn" id="restart">Start again</button><a class="btn" href="#explorer">Open the Tool explorer ↑</a></div>`;
+<label><input type="checkbox" value="2"><span>Data stays in the EU</span>${icon("globe")}</label><label><input type="checkbox" value="8"><span>A data processing agreement (DPA)</span>${icon("doc")}</label><label><input type="checkbox" value="4"><span>Meeting content isn't used to train AI</span>${icon("chip")}</label><label><input type="checkbox" value="1"><span>Everyone gets a spoken and on-screen notice</span>${icon("bell")}</label><label><input type="checkbox" value="6"><span>No AI judging people that we can't control</span>${icon("eye")}</label><label><input type="checkbox" id="paid"><span>We can pay for a business plan</span>${icon("euro")}</label></div>
+<div class="tlist" id="tlist"></div><p class="cap" style="margin-top:12px">Yellow means it can work: after a free setting, with a team rule, or on a paid plan if you ticked that you can pay. Tested November 2026.</p><div class="ctl"><button class="btn" id="back">← Back</button><button class="btn" id="restart">Start again</button><a class="btn" href="#explorer">Open the Tool explorer ↑</a></div><div class="kitgrid"><div class="panel"><h3>Checklist for the company</h3><div data-k="company"></div></div></div>`;
+            rulesTool($('[data-k="company"]', tree), "company", true);
             const upd = () => {
               const need = $$("#needs input[value]:checked").map(
                   (i) => +i.value,
